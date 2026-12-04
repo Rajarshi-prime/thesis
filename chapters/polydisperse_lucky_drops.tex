@@ -29,9 +29,9 @@ The more widely used Lagrangian modelling of the cloud droplets is the `super-dr
 Current modelling of rain in the atmosphere is even cruder. A mixing ratio quantifying water-vapor mass to dry air mass is advected as tracers, with evaporation from the sea and updraft acting as its sources, and precipitation as its sink \cite{lapeyre2004,brown2023}. Precipitation or rain is triggered when the mixing ratio exceeds a threshold of thermodynamic supersaturation, and the former is relaxed to the threshold value. However, supersaturation is not the only factor that would trigger rain. A supersaturated volume of fluid will only form rain if there are enough large droplets that sediment fast enough to collect other droplets. In other words, in addition to the cloud parcel being supersaturated, precipitation hinges on whether the size distribution of the droplets has a fat enough tail. The latter fact is either poorly captured or not captured at all in current models. This is where a first-principle derivation of the hydrodynamic equations of polydisperse particles comes into play.
 
 
-A recent school of thought has been the following: once particles of large enough sizes are created from the sea of small particles, they follow significantly different trajectories from their smaller counterparts, and turbulent air will make them collide more with smaller particles, making them grow even faster. These accidental large particles, termed `lucky drops', are thought to be enough to initiate rain, even when only one in a million particles turn out lucky. \textbf{cite}.
+A recent school of thought has been the following: once particles of large enough sizes are created from the sea of small particles, they follow significantly different trajectories from their smaller counterparts, and turbulent air will make them collide more with smaller particles, making them grow even faster. These accidental large particles, termed `lucky drops', are thought to be enough to initiate rain, even when only one in a million particles turn out lucky. \cite{kostinski2005,wilkinson2016,chandrakar2024}.
 
-In this work we investigate whether this is true. Confining ourselves to a fixed total mass of lucky drops, we investigate which of the following grows faster: fewer, luckier drops, or larger, less lucky drops? We approximate the complicated system in two ways. First, we assume monodisperse point particles that do not collide with each other. Rather, they are advected by turbulent flow. We seed the lucky drops with a certain size and neglect collisions between any two lucky particles. Although we will try to justify it here, we must confess that these approximations are made to make the dynamics simple. The first approximation allows us to write field equations of the small particles, which are accurate and are devoid of singularities. The field equation also allows us to capture collisions between the lucky droplets and the smaller ones. Instead of checking for crossings between billions of particles, we can write down ordinary differential equations for the growth rate of individual lucky droplets. And, the complexity of calculating particle crossings forces us to make the second assumption.
+In this work we investigate whether this is true. Confining ourselves to a fixed total mass of lucky drops, we investigate which of the following grows faster: fewer, luckier drops, or larger, less lucky drops? We approximate the complicated system in two ways. First, we assume monodisperse point particles that do not collide with each other. Rather, they are advected by turbulent flow. We seed the lucky drops with a certain size and make the second assumption: collisions between lucky droplets can be neglected. Although we will try to justify it here, we must confess that these approximations are made to make the dynamics simple. The first approximation allows us to write field equations of the small particles, which are accurate and are devoid of singularities. The field equation also allows us to capture collisions between the lucky droplets and the smaller ones. Instead of checking for crossings between billions of particles, we can write down ordinary differential equations for the growth rate of individual lucky droplets. And, the complexity of calculating particle crossings of lucky droplets forces us to make the second assumption.
 
 In section \ref{ndim-cl}, we present the realistic non-dimensional numbers in a cloud. Then in section \ref{modl-form} we introduce the model and discuss the possible analytical results in section \ref{anltc-res}. We then discuss the numerical methods in section \ref{lck-num-meth}, and move on to numerical experiments in $2$D and $3$D in sections \ref{lck-2d} and \ref{lck-3d} respectively.
 
@@ -39,25 +39,47 @@ In section \ref{ndim-cl}, we present the realistic non-dimensional numbers in a 
 \section{Non-dimensional cloud numbers}\label{ndim-cl}
 The kinematic viscosity of air $\nu = 10^{-5}\mbox{m}^2\cdot\mbox{sec}^{-1}$. Observation suggests that mean dissipation rate in warm clouds can range from $10^{-3}\mbox{m}^2\cdot\mbox{sec}^{-3}$ to $10^{-1}\mbox{m}^2\cdot\mbox{sec}^{-3}$ (see \citet{grabowski2013} \S 2.1). This sets the Kolmogorov timescale $\tau_\eta = \sqrt{\nu/\epsilon}$ to be $0.1$ to $0.01$ sec, respectively. Similarly, the Kolmogorov length scale $\eta = (\nu^3/\epsilon)^{1/4}$ ranges from $1\mbox{mm}$ to $0.3\mbox{mm}$, respectively. Now a $1\mu\mbox{m}$ (diameter) cloud droplet $1000$ times heavier than air will have Stokes numbers ranging from $5\times 10^{-5}$ to $5\times 10^{-4}$, respectively. Warm clouds may have $10^{9}$ water droplets in $1\mbox{m}^3$, making the volume fraction $c_s$ of $1\mu\mbox{m}$ droplets to be $5\times 10^{-10}$. The Stokes number scales quadratically with particle sizes and the volume fraction cubically. Thus, particles of $10\mu\mbox{m}$(diameter) will have Stokes ranging from $5\times 10^{-3}$ to $0.05$ and volume fraction of $5\times 10^{-7}$.
 
+% \begin{table}[h]
+%     \centering
+%     \renewcommand{\arraystretch}{1.6}
+%     \begin{tabular}{@{} l @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{}}
+%         \toprule
+%         & $\epsilon = 10^{-3}\ \text{m}^2\text{s}^{-3}$
+%         & $\epsilon = 10^{-2}\ \text{m}^2\text{s}^{-3}$
+%         & $\epsilon = 10^{-1}\ \text{m}^2\text{s}^{-3}$
+%         & $c$
+%         & $\tau_{\mbox{coll}}$\\
+%         \midrule
+%         $\eta = (\nu^3/\epsilon)^{1/4}$   & $1\ \text{mm}$   & $0.6\ \text{mm}$  & $0.3\ \text{mm}$  & in $1\ \text{m}^3$ & tracer \\
+%         $\tau_\eta = \sqrt{\nu/\epsilon}$ & $0.1\ \text{s}$  & $0.03\ \text{s}$  & $0.01\ \text{s}$  & $10^9$ particles & assumption\\
+%         $Fr= \epsilon^{\frac34}/(g\nu^\frac14)$ & $0.01$  & $0.06 $  & $0.3$  &&\\
+%         \midrule
+%         $d = 1\ \mu\text{m}$  & $\mathrm{St} = 5.5\times10^{-5}$ & $\mathrm{St} = 1.7\times10^{-4}$ & $\mathrm{St} = 5.5\times10^{-4}$ & $5\times10^{-10}$ &$318$ s\\
+%         $d = 2.7\ \mu\text{m}$  & $\mathrm{St} = 3.2\times10^{-4}$ & $\mathrm{St} = 1\times10^{-3}$ & $\mathrm{St} = 3.2\times10^{-3}$ & $7.2\times10^{-9}$ &$44$ s\\
+%         $d = 5\ \mu\text{m}$  & $\mathrm{St} = 1.4\times10^{-3}$ & $\mathrm{St} = 4.2\times10^{-3}$ & $\mathrm{St} = 0.014$ & $6.3\times10^{-8}$ &$13$ s\\
+%         $d = 10\ \mu\text{m}$ & $\mathrm{St} = 5.5\times10^{-3}$ & $\mathrm{St} = 0.017$            & $\mathrm{St} = 0.055$           & $5\times10^{-7}$  & $3$ s\\
+%         \bottomrule
+%     \end{tabular}
+%     \caption[Kolmogorov scales and droplet parameters for warm clouds]{Kolmogorov scales and particle parameters for warm clouds ($\nu = 10^{-5}\text{m}^2\text{s}^{-1}, u_{\rm rms} = 1\, \mbox{m s}^{-1}$. Values according to \citet{grabowski2013} \S 2.1).}
+%     \label{lucky-cloud-vals}
+% \end{table}
 \begin{table}[h]
     \centering
     \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{@{} l @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{}}
+    \begin{tabular}{@{} l @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{\hspace{1.3em}} c @{}}
         \toprule
         & $\epsilon = 10^{-3}\ \text{m}^2\text{s}^{-3}$
         & $\epsilon = 10^{-2}\ \text{m}^2\text{s}^{-3}$
-        & $\epsilon = 10^{-1}\ \text{m}^2\text{s}^{-3}$
-        & $c$
-        & $\tau_{\mbox{coll}}$\\
+        & $\epsilon = 10^{-1}\ \text{m}^2\text{s}^{-3}$\\
         \midrule
-        $\eta = (\nu^3/\epsilon)^{1/4}$   & $1\ \text{mm}$   & $0.6\ \text{mm}$  & $0.3\ \text{mm}$  & in $1\ \text{m}^3$ & tracer \\
-        $\tau_\eta = \sqrt{\nu/\epsilon}$ & $0.1\ \text{s}$  & $0.03\ \text{s}$  & $0.01\ \text{s}$  & $10^9$ particles & assumption\\
-        $Fr= \epsilon^{\frac34}/(g\nu^\frac14)$ & $0.01$  & $0.06 $  & $0.3$  &&\\
+        $\eta = (\nu^3/\epsilon)^{1/4}$   & $1\ \text{mm}$   & $0.6\ \text{mm}$  & $0.3\ \text{mm}$ \\
+        $\tau_\eta = \sqrt{\nu/\epsilon}$ & $0.1\ \text{s}$  & $0.03\ \text{s}$  & $0.01\ \text{s}$ \\
+        $Fr= \epsilon^{\frac34}/(g\nu^\frac14)$ & $0.01$  & $0.06 $  & $0.3$ \\
         \midrule
-        $d = 1\ \mu\text{m}$  & $\mathrm{St} = 5.5\times10^{-5}$ & $\mathrm{St} = 1.7\times10^{-4}$ & $\mathrm{St} = 5.5\times10^{-4}$ & $5\times10^{-10}$ &$318$ s\\
-        $d = 2.7\ \mu\text{m}$  & $\mathrm{St} = 3.2\times10^{-4}$ & $\mathrm{St} = 1\times10^{-3}$ & $\mathrm{St} = 3.2\times10^{-3}$ & $7.2\times10^{-9}$ &$44$ s\\
-        $d = 5\ \mu\text{m}$  & $\mathrm{St} = 1.4\times10^{-3}$ & $\mathrm{St} = 4.2\times10^{-3}$ & $\mathrm{St} = 0.014$ & $6.3\times10^{-8}$ &$13$ s\\
-        $d = 10\ \mu\text{m}$ & $\mathrm{St} = 5.5\times10^{-3}$ & $\mathrm{St} = 0.017$            & $\mathrm{St} = 0.055$           & $5\times10^{-7}$  & $3$ s\\
+        $d = 1\ \mu\text{m}$  & $\mathrm{St} = 5.5\times10^{-5}$ & $\mathrm{St} = 1.7\times10^{-4}$ & $\mathrm{St} = 5.5\times10^{-4}$ \\
+        $d = 2.7\ \mu\text{m}$  & $\mathrm{St} = 3.2\times10^{-4}$ & $\mathrm{St} = 1\times10^{-3}$ & $\mathrm{St} = 3.2\times10^{-3}$ \\
+        $d = 5\ \mu\text{m}$  & $\mathrm{St} = 1.4\times10^{-3}$ & $\mathrm{St} = 4.2\times10^{-3}$ & $\mathrm{St} = 0.014$ \\
+        $d = 10\ \mu\text{m}$ & $\mathrm{St} = 5.5\times10^{-3}$ & $\mathrm{St} = 0.017$            & $\mathrm{St} = 0.055$ \\
         \bottomrule
     \end{tabular}
     \caption[Kolmogorov scales and droplet parameters for warm clouds]{Kolmogorov scales and particle parameters for warm clouds ($\nu = 10^{-5}\text{m}^2\text{s}^{-1}, u_{\rm rms} = 1\, \mbox{m s}^{-1}$. Values according to \citet{grabowski2013} \S 2.1).}

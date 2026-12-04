@@ -1,0 +1,1 @@
+{"rule":"PASSIVE_VOICE_SIMPLE","sentence":"^\\QRather, they are advected by turbulent flow.\\E$"}
