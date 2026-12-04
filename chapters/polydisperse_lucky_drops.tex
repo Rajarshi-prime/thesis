@@ -145,14 +145,14 @@ Note that we have not included any gravity in the $2D$ system as the particles a
 
 \section{Analytical Results}\label{anltc-res}
 \subsection{Gravitational Settling}\label{grav-sett-anltc}
-The simplest case is in the absence of background flow. If we make another approximation, and assume that both the big and small particles are falling with terminal velocity $\vec{v}_{b/s}^{\text{term}} = - \vec{e}_{z} g \tau_{b/s}$. Growth happens due to the relative settling velocity of the small and big particles. A single big particle settles perpetually, and thus always finds a uniform number density of small particles around it. Thus, Eqs. \eqref{mass-cont} and \eqref{mon-cont} simplify to 
+The simplest case is in the absence of background flow. If we make another approximation, and assume that both the big and small particles are falling with terminal velocity $\vec{v}_{b/s}^{\text{term}} = - \vec{e}_{z} g \tau_{b/s}$.  Growth happens due to the relative settling velocity of the small and big particles \cite{pruppacher1980}. A single big particle settles perpetually, and thus always finds a uniform number density of small particles around it. Thus, Eqs. \eqref{mass-cont} and \eqref{mon-cont} simplify to 
 \begin{align}
 % \label{}
 \begin{split}
     \dot{m}_b &= \rho \left(\frac{3\sqrt{\pi}m_b}{4\rho}\right)^{\frac23}\left( 1 + \sqrt{\frac{\tau_s}{\tau_b}} \right)^2 c_s g(\tau_b - \tau_s).
 \end{split}
 \end{align}
-This is only possible when the deceleration term in Eq. \eqref{mon-cont} is negligible. That is not true. Assuming $\tau_b \gg \tau_s$, the deceleration term scales as $\tau_b^{\frac32} = m_b$. Thus, the deceleration can only be ignored for small big particles. In that case, the above equation has a solution of the form
+This is only possible when the deceleration term in Eq. \eqref{mon-cont} is negligible. That is not \rc{always} true. Assuming $\tau_b \gg \tau_s$, the deceleration term scales as $\tau_b^{\frac32} = m_b$. Thus, the deceleration can only be ignored for small big particles. In that case, the above equation has a solution of the form
 \begin{align}
 \label{grav-settl-sol}
 \begin{split}
