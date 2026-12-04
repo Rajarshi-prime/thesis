@@ -24,11 +24,18 @@ main.pdf
 *.run.xml
 *.synctex.gz
 *.toc
-
+*.md
 # macOS metadata stubs
 ._*
 .DS_Store
-plan_for_this_session.md
+plan_for_this_session.mdx
 open_questions.*
 *part2_introduction.*
 *SKILL.md*
+*caption_review*
+*lisk
+/*.pdf
+chapters/*.pdf
+!/Rajarshi-thesis-draft.pdf
+
+*things_to_look_at*
