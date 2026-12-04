@@ -202,13 +202,14 @@
 % Margin/inline comment macros used across the original manuscripts.
 % Rendered in color in draft mode; harmless to leave in for the thesis.
 \makeatletter
-\DeclareRobustCommand{\rc}[1]{\textcolor{olive}{#1}}
-\DeclareRobustCommand{\rg}[1]{\textcolor{magenta}{#1}}
-\DeclareRobustCommand{\rgc}[1]{\textcolor{magenta}{{[\bf #1]}}}
-\DeclareRobustCommand{\rcomm}[1]{\textcolor{OliveGreen}{[#1]}}
-\DeclareRobustCommand{\revise}[1]{\textcolor{blue}{#1}}
+\DeclareRobustCommand{\rc}[1]{{\leavevmode\color{olive}#1}}
+\DeclareRobustCommand{\rg}[1]{{\leavevmode\color{magenta}#1}}
+\DeclareRobustCommand{\rgc}[1]{{\leavevmode\color{magenta}[\bf #1]}}
+\DeclareRobustCommand{\rga}[1]{{\leavevmode\color{blue}[{\bfseries #1}]}}
+\DeclareRobustCommand{\rcomm}[1]{{\leavevmode\color{OliveGreen}[#1]}}
+\DeclareRobustCommand{\revise}[1]{{\leavevmode\color{blue}#1}}
 \makeatother
-\newcommand{\hjc}[1]{\textcolor{blue}{#1}}
+\newcommand{\hjc}[1]{{\leavevmode\color{blue}#1}}
 
 % Chapter-specific macros that appear inside figure or table captions. They
 % have to live here rather than in their chapter, because \listoffigures and
