@@ -220,7 +220,7 @@ where $\Delta x = 2\pi/N_g$ is the resolution of the grid, and $\delta(\vec{x} -
     \frac{D \vec{u}}{Dt} = -\vec{\nabla}\mathcal{P} + \nu \Delta \vec{u} + \vec{F}_{\vec{u}}.
 \end{split}
 \end{align}
-in $3$D. For $2$D, we adopt the evolution of chapter \ref{fn-cstcs} with vorticity obeying Eq. \eqref{int-2DNS}. 
+in $3$D. For $2$D, we adopt the evolution of chapter \ref{fn-cstcs} with vorticity obeying Eq. \eqref{int-2DNS}. \rgc{exp[lain how you deal with depletion of small droplets]}
 
 The particles are evolved Lagrangianly, and the background velocity $\vec{u}$, small particle number density $n$, and small particle velocity $\vec{v}_s$ are interpolated at the location of the particle using a cosine kernel method \cite{pandey2019}.
 \begin{align}
@@ -236,7 +236,7 @@ The spectral evolution of number density does not ensure its positivity due to t
 
 
 \section{2D Results}\label{lck-2d}
-We are setting the volume fraction of the small particles to $10^{-6}$, with $St_s = \tau_s/\tau_\eta = 0.002$, where $\tau_\eta$ is the Kolmogorov timescale. Once the continuum of the small particles have reached a steady state, we launch lucky drops with three initial Stokes numbers $St_b(0) = 0.01,0.02$ and $0.1$. The number of lucky drops for different initial Stokes number are $10000,  3535$, and $316$, respectively. The numbers are such that the total initial mass for all the cases is similar to within 99.9\%. The initial volume fraction between the tiny and lucky drops is $5.8 \times 10^{-5}$, which is miniscule. Their initial velocity was set to match the background flow $\vec{u}$.
+We are setting the \rg{initial} volume fraction of the small particles to $10^{-6}$, with $St_s = \tau_s/\tau_\eta = 0.002$, where $\tau_\eta$ is the Kolmogorov timescale. Once the continuum of the small particles have reached a steady state, we launch lucky drops with three initial Stokes numbers $St_b(0) = 0.01,0.02$ and $0.1$. The number of lucky drops for different initial Stokes number are $10000,  3535$, and $316$, respectively. The numbers are such that the total initial mass for all the cases is similar to within 99.9\%. The initial volume fraction between the tiny and lucky drops is $5.8 \times 10^{-5}$, which is miniscule. Their initial velocity was set to match the background flow $\vec{u}$.
 
 \begin{figure}
 \centering
