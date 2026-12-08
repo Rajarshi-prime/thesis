@@ -97,17 +97,17 @@ We consider a continuum of small particles obeying the slow-manifold approximati
     \vec{v}_s = \vec{u} - St_s \frac{D\vec{u}}{ Dt},
 \end{split}
 \end{align}
-where $\vec{u}$ is the background fluid velocity, and subscript `s' denotes the small particles. Eq. \eqref{lucky-sm-rhoinf} is only valid when $St \ll 1$, and ensures the particles can only cluster, but not form caustics. Their continuity equation without any lucky droplets reads
+where $\vec{u}$ is the background fluid velocity, and the subscript `s' denotes the small particles. Eq. \eqref{lucky-sm-rhoinf} is only valid when $St \ll 1$, and ensures the particles can only cluster, but not form caustics. Their continuity equation without any lucky droplets reads
 \begin{align}
 \label{lucky-n_sm}
 \begin{split}
     \partial_t n_s = - \vec{\nabla}\cdot (\vec{v}_s n_s) \ ,
 \end{split}
 \end{align}
-where $n_s$ is the number density of small particles. 
+where $n_s$ is the number density of tiny particles. This continuity equation changes when we introduce lucky droplets, which we discuss below.
 
 
-Now consider a big particle of velocity $\vec{v}_b$ traveling in this continuum of small particles. I t collides and coalesces with all the small particles along its trajectory. Although all collisions may not lead to coalescence, we assume a unit collision–coalescence probability, $P_{cc} = 1$, that relates the number of collisions to number of coalescence. The rate of coalescence of a big particle with diameter $d_b$ obeys
+Now consider a big particle of velocity $\vec{v}_b$ traveling in this continuum of small particles. I t collides and coalesces with all the small particles along its trajectory. Although not all collisions may lead to coalescence, we assume a unit collision–coalescence probability, $P_{cc} = 1$, that relates the number of collisions to the number of coalescences. The rate of coalescence of a big particle with diameter $d_b$ obeys
 \begin{align}
 % \label{}
 \begin{split}
@@ -129,7 +129,7 @@ Coalescence will add a sink term to the continuity equation of the small particl
 \end{align}
 where $c_s$ is the volume fraction of the small particles related to the number density by $c_s = \pi d_s^3/6 n_s$, and $m_b^i$ is the mass of the $i$th big particle.
 
-In the absence of a background flow and gravity, the momentum of a big particle after collisions with small particles will equate to the sum of its momentum before collision, and the momentum of the small particles it collided with. This adds a deceleration term which, in the presence of drag and gravity, reads
+In the absence of a background flow and gravity, the momentum of a big particle after collisions with small particles will equate to the sum of its momentum before collision and the momentum of the small particles it collided with. This adds a deceleration term which, in the presence of drag and gravity, reads
 \begin{align}
 \label{mon-cont}
 \begin{split}
@@ -168,7 +168,7 @@ Equation \ref{grav-sett-sol} says that the big particles continuously grow. In c
 
 
 \subsection{Initial growth and depletion}\label{early-sc}
-Initially, the tiny droplets do not deplete. And, if the lucky droplets are randomly distributed all over the domain, we can assume that the relative velocity between the lucky and the tiny droplets are uncorrelated. These two assumptions and assuming $m_s\ll m_b$ lead to the average growth rate
+Initially, the tiny droplets do not deplete. And, if the lucky droplets are randomly distributed all over the domain, we can assume that the relative velocity between the lucky and the tiny droplets are uncorrelated. These two assumptions, when considered with $m_s\ll m_b$, reduce Eq. \eqref{mass-cont} and lead to the average growth rate
 \begin{align}
 % \label{}
 \begin{split}
@@ -220,7 +220,7 @@ where $\Delta x = 2\pi/N_g$ is the resolution of the grid, and $\delta(\vec{x} -
     \frac{D \vec{u}}{Dt} = -\vec{\nabla}\mathcal{P} + \nu \Delta \vec{u} + \vec{F}_{\vec{u}}.
 \end{split}
 \end{align}
-in $3$D. For $2$D, we adopt the evolution of chapter \ref{fn-cstcs} with vorticity obeying Eq. \eqref{int-2DNS}. \rgc{exp[lain how you deal with depletion of small droplets]} \rcomm{the equation for diract delta function is all that is needed to deal with depletion. Or is there anything more that I am missing? }
+in $3$D. For $2$D, we adopt the evolution of chapter \ref{fn-cstcs} with vorticity obeying Eq. \eqref{int-2DNS}. 
 
 The particles are evolved Lagrangianly, and the background velocity $\vec{u}$, small particle number density $n$, and small particle velocity $\vec{v}_s$ are interpolated at the location of the particle using a cosine kernel method \cite{pandey2019}.
 \begin{align}
@@ -278,12 +278,12 @@ The takeaway from the $2$D results, before we move on to $3$D, is that smaller l
 \section{3D results}\label{lck-3d}
 
 \subsection{Growth during Gravitational Settling}
-In Section \ref{grav-sett-anltc}, we derived how the radius grows with time under the assumption that the lucky particles are always settling at terminal velocity. Here we compare that result with the numerical solution of Eqs. \ref{mass-cont} and \ref{mon-cont} with $\vec{u} = 0$ and $c_s(\vec{x}_b, t) = 7.2 \times 10^{-7}$. We consider two cases of the numerical solution, one where the deceleration term is ignored, and one where it remains. This is done to see when and how the deceleration term affects the growth rate. In Fig. \ref{grav-settl}, we see that the three cases differ only when the particles become very big compared to their initial sizes. The analytical solution predicts an exponentially increasing growth rate. The growth rate in the numerical simulation tapers off, and in the presence of the deceleration term, the growth rate decreases faster. Still, the growth rate differs in times of around 30 mins, and only for the biggest lucky droplets. Thus, we can work with the solution of Eq. \eqref{grav-settl-sol} when comparing turbulence-induced $3$D growth with gravitational-settling growth.
+In Section \ref{grav-sett-anltc}, we derived how the radius grows with time under the assumption that the lucky particles are always settling at terminal velocity. Here we compare that result with the numerical solution of Eqs. \ref{mass-cont} and \ref{mon-cont} with $\vec{u} = 0$ and $c_s(\vec{x}_b, t) = 7.2 \times 10^{-7}$. We consider two cases of the numerical solution, one where the deceleration term is ignored, and one where it remains. This is done to see when and how the deceleration term affects the growth rate. In Fig. \ref{grav-settl}, we see that the three cases differ only when the particles become very big compared to their initial sizes. The analytical solution predicts an exponentially increasing growth rate. The growth rate in the numerical simulation tapers off, and in the presence of the deceleration term, the growth rate decreases faster. Still, the growth rates calculated using the different assumptions differ from around 30 mins, and only for the biggest lucky droplets. Thus, we can work with the solution of Eq. \eqref{grav-settl-sol} when comparing turbulence-induced $3$D growth with gravitational-settling growth.
 
 
-The trend that we see in gravitational settling is different from the $2$D case. The larger lucky drops grow more while settling, opposite to the conclusion we drew in $2$D. This is because the relative velocity is proportional to the big Stokes number. The total growth rate of each particle scales as $d_b^4$. Now, consider the case where particles of different sizes are different in number such that their net mass is the same.  The number of particles of size $d_b(0)$ is $N_p(d_b(0)) \sim 1/d_b^3(0)$, and if the relative velocity between the lucky and the tiny particles scales as $d_b(0)$ initially, the total growth rate scales as $d_s$, making larger particles accumulate more small droplets with time. 
+The trend that we see in gravitational settling is different from the $2$D case. The larger lucky drops grow more while settling, opposite to the conclusion we drew in $2$D. This is because the relative velocity is proportional to the big Stokes number. The total growth rate of each particle scales as $d_b^4$. Now, consider the case where particles of different sizes are different in number such that their net mass is the same.  The number of particles of size $d_b(0)$ is $N_p(d_b(0)) \sim 1/d_b^3(0)$, and if the relative velocity between the lucky and the tiny particles scales as $d_b(0)$ initially, the total growth rate scales as $d_s$, making larger particles accumulate more small droplets over time. 
 \subsection{Turbulence-assisted growth}
-We now turn to $3$D turbulence where the lucky droplets grow in the presence of the flow. Fig. \ref{turb-grav} shows that turbulence hardly makes any change in droplet growth compared to the gravitational settling. In fact, for some lucky droplets turbulence decreases their growth, which is quite interesting. This little change from turbulence is disheartening but expected. Given that the Froude number $Fr$ is so small in table \ref{lucky-cloud-vals}, turbulent accelerations on the particles should be very weak compared to gravitational forces. This confirms an important point. Turbulence with the mean dissipation rate observed in clouds cannot significantly control droplet growth. It can only contribute in patches with dissipation significantly higher than the mean dissipation rate.  
+We now turn to $3$D turbulence where the lucky droplets grow in the presence of the flow. Fig. \ref{turb-grav} shows that turbulence hardly makes any change in droplet growth compared to gravitational settling. In fact, for some lucky droplets, turbulence decreases their growth, which is quite interesting. This little change from turbulence is disheartening but expected. Given that the Froude number $Fr$ is so small in table \ref{lucky-cloud-vals}, turbulent accelerations on the particles should be very weak compared to gravitational forces. This confirms an important point. Turbulence with the mean dissipation rate observed in clouds cannot significantly control droplet growth. It can only contribute in patches with dissipation significantly higher than the mean dissipation rate.  
 \begin{figure}
 \begin{minipage}{0.45\linewidth}
     \centering
@@ -295,18 +295,18 @@ We now turn to $3$D turbulence where the lucky droplets grow in the presence of 
 \begin{minipage}{0.45\linewidth}
 \centering
 \includegraphics[width = \linewidth]{./chapters/figures/polydisperse/turb-g-no-g.pdf}
-\caption[Turbulence-assisted droplet growth with and without gravity]{Comparing turbulence assisted droplet growth in presence and absence of gravity. Growth without gravity is negligible compared to growth with gravity. The lucky droplets started in random locations of the flow with tiny droplets having Stokes $0.017$, the Kolmogorov length and timescales are matched with case with $\epsilon = 10^{-2}\text{ m.s}^{-1}$ in table \ref{lucky-cloud-vals}.}
+\caption[Turbulence-assisted droplet growth with and without gravity]{Comparing turbulence-assisted droplet growth in the presence and absence of gravity. Growth without gravity is negligible compared to growth with gravity. The lucky droplets started in random locations of the flow, with tiny droplets having Stokes $0.017$, the Kolmogorov length and timescales are matched with the case with $\epsilon = 10^{-2}\text{ m.s}^{-1}$ in Table \ref{lucky-cloud-vals}.}
 \label{turb-g-no-g}
 \end{minipage}
 \end{figure}
 
-When we compare growths in the presence and absence of gravity, in Fig. \ref{turb-g-no-g}, we find that turbulent contribution is miniscule at such Stokes and Froude numbers. This is even more disheartening because we want gravitational effects to dominate at larger sizes. But it seems to win, even at such small sizes. An interesting trend to note is that the bigger lucky droplets grow faster even in the absence of gravity. Thus, the hand-waving argument given in the last section still holds here. 
-When we look at the droplet growth rate across different initial conditions in Fig. \ref{turb-init}, the answer is also anti-climactic. We cannot find any significant differences. Our guess for this is the following. In $2$D turbulence, strong gradients like coherent vortices and the strain regions between them are stable. However, in $3$D turbulence, high-gradient regions have a very short lifetime. Therefore, their impact is not felt during the droplet growth of the particles starting out in high-gradient regions.
+When we compare growths in the presence and absence of gravity, in Fig. \ref{turb-g-no-g}, we find that the turbulent contribution is minuscule at such Stokes and Froude numbers. This is even more disheartening because we want gravitational effects to dominate at larger sizes. But it seems to win, even at such small sizes. An interesting trend to note is that the bigger lucky droplets grow faster even in the absence of gravity. Thus, the hand-waving argument given in the last section still holds here. 
+When we look at the droplet growth rate across different initial conditions in Fig. \ref{turb-init}, the answer is also anticlimactic. We cannot find any significant differences. Our guess for this is the following. In $2$D turbulence, strong gradients like coherent vortices and the strain regions between them are stable. However, in $3$D turbulence, high-gradient regions have a very short lifetime. Therefore, their impact is not felt during the droplet growth of the particles starting out in high-gradient regions.
 
 \begin{figure}
     \centering
     \includegraphics[width = \linewidth]{./chapters/figures/polydisperse/turb-init.pdf}
-    \caption[Turbulence-assisted droplet growth for different initial regions of the flow in 3D]{Comparing turbulence assisted droplet growth in presence and absence of gravity with lucky droplets starting from different initial conditions. The different initial conditions make no difference in early time droplet growth. The tiny droplets have Stokes $0.017$, the Kolmogorov length and timescales are matched with case with $\epsilon = 10^{-2}\text{ m.s}^{-1}$ in table \ref{lucky-cloud-vals}.}
+    \caption[Turbulence-assisted droplet growth for different initial regions of the flow in 3D]{Comparing turbulence-assisted droplet growth in the presence and absence of gravity with lucky droplets starting from different initial conditions. The different initial conditions make no difference in early-time droplet growth. The tiny droplets have Stokes $0.017$, the Kolmogorov length and timescales are matched with case with $\epsilon = 10^{-2}\text{ m.s}^{-1}$ in table \ref{lucky-cloud-vals}.}
     \label{turb-init}
 \end{figure}
 
