@@ -1,7 +1,7 @@
 \documentclass[../Rajarshi-thesis-draft.tex]{subfiles}
 \begin{document}
 
-\chapter[The dynamics of thermalisation in the Galerkin-truncated, three-dimensional Euler equation]{The dynamics of thermalisation in the Galerkin-truncated, three-dimensional Euler equation\footnote{This chapter is a verbaitm copy of \citet{rajarshi2026a} with symbols modified for consistency.}}
+\chapter[The dynamics of thermalisation in the Galerkin-truncated, three-dimensional Euler equation]{The dynamics of thermalisation in the Galerkin-truncated, three-dimensional Euler equation\footnote{This chapter is a verbatim copy of \citet{rajarshi2026a} with symbols modified for consistency.}}
 \label{trunc-euler}
 
 % \begin{quote}
@@ -16,7 +16,7 @@ The {three-dimensional incompressible Euler equation}
 when projected via a Galerkin-truncation on a finite-dimensional
 subspace spanning wavenumbers $-{\bf K}_{\rm G} \le {\bf k} \le {\bf
 K}_{\rm G}$, and hence retaining a finite number of modes $N_{\rm G}$,
-lead to absolute equilibrium states. We review how this system
+leads to absolute equilibrium states. We review how this system
 thermalises and its  connection to questions in turbulence. We also
 discuss an emergent pseudo-dissipation range in the energy spectrum and
 the time-scales associated with thermalisation.
@@ -24,7 +24,7 @@ the time-scales associated with thermalisation.
 
 \section{Introduction}
 
-Turbulent flows, with its tell-tale self-similar, intermittent, chaotic and
+Turbulent flows, with their tell-tale self-similar, intermittent, chaotic and
 	multifractal signatures, are ubiquitous in the natural world~\cite{Frisch-Book}.
 	%describe phenomena spanning from large scale winds, down to small scale dynamics of swimming bacteria \cite{Vallis06,mukherjee2023}}.
 	For classical turbulence, such flows are solutions of the Navier-Stokes
@@ -60,7 +60,7 @@ In particular, solutions with H\"older regularity {$h \le \nicefrac{1}{3}$} lead
 kinetic energy --- the problem of anomalous dissipation in turbulence~\cite{Eyink2024} --- and
 hence the breakdown of a classical Hamiltonian structure.
 
-Curiously, there is a form of the Euler equation which preserves its Hamiltonian structure~\cite{Lee1952} and conserves the kinetic energy. Let us chose a Galerkin wavevector ${\bf K}_{\rm G}$, such that the dynamics of the Euler
+Curiously, there is a form of the Euler equation which preserves its Hamiltonian structure~\cite{Lee1952} and conserves the kinetic energy. Let us choose a Galerkin wavevector ${\bf K}_{\rm G}$, such that the dynamics of the Euler
 equation is restricted between wavevectors $-{\bf K}_{\rm G} \le {\bf k} \le {\bf K}_{\rm G}$ through
 the self-adjoint, orthogonal, Hermitian Galerkin projector $\mathbb{P}_{{\bf K}_{\rm G}}$, defined as
 {\begin{equation}
@@ -81,7 +81,7 @@ These obey, as easily derived from Eq.~\eqref{thrm-eq:Euler},
 	= -i {\bf k} {\hat{\mathcal{P}}}_{\bf k},
 \label{thrm-eq:GTE_FS}
 \end{equation}}
-with $|{\bf p}|,|{\bf q}|,|{\bf k}|\le|{\bf K}_{\rm G}|$. This, then is the Fourier-space
+with $|{\bf p}|,|{\bf q}|,|{\bf k}|\le|{\bf K}_{\rm G}|$. This, then, is the Fourier-space
 representation~\cite{RayThermalReview2015} of the Galerkin-truncated, incompressible Euler equation
 \begin{equation}
 	\frac{\partial {\bf u}}{\partial t} + \mathbb{P}_{{\bf K}_{\rm G}}\left [{\bf u}\cdot \nabla {\bf u} + \nabla \mathcal{P} \right ] = 0,
@@ -119,14 +119,14 @@ solutions.  Clearly the onset of thermalisation begins at the smallest scales
 or the largest wavenumbers $k \gtrsim K_{\rm th}$, where $K_{\rm th}$, as
 indicated by the dashed vertical line on the right in
 Fig.~\ref{thrm-fig1}(a), is the wavenumber (for the $K_{\rm G} = 341$
-simulation spectrum) beyond which an eventual $k^2$ spectrum develops. Note,
+simulation spectrum) beyond which an eventual $k^2$ spectrum develops. Note
 that in panel (a), the rising spectrum on the right is still not
 equipartitioned, unlike in Fig.~\ref{thrm-fig1}(b), as we discuss later. With
 time however, these modes $k \gtrsim K_{\rm th}$ equipartition and $K_{\rm
 th}$ becomes smaller and smaller. At very long times, $K_{\rm th} \to 1$,
 and the $k^2$ spectrum is the only one which remains~\cite{Cichowlasetal2005}.
 At intermediate times, such as those shown in Fig.~\ref{thrm-fig1}(a),
-when the flow has not yet even partially thermalised (such as in Fig.~\ref{thrm-fig1}(b)) but start to
+when the flow has not yet even partially thermalised (such as in Fig.~\ref{thrm-fig1}(b)) but starts to
 show a distinct change at large wavenumbers, the spectral behaviour for modes to the left of
 $K_{\rm th}$ deserves some attention.
 
@@ -134,7 +134,7 @@ $K_{\rm th}$ deserves some attention.
 	% \includegraphics[width = 0.5\linewidth]{Specra_allN_t3p0.png}
 	% \includegraphics[width = 0.5\linewidth]{Specra_allN_t6p0.png}
 	\includegraphics[width = \linewidth]{./figures/thermalization/Specra_allN_t3_t6.pdf}
-	\caption[Energy spectra showing the $k^{-3}$ range and the partially thermalized state]{(a) Representative plot of the energy spectra, for different values of $K_{\rm G}$ (see legend) at $t = 3$.
+	\caption[Energy spectra showing the $k^{-3}$ range and the partially thermalised state]{(a) Representative plot of the energy spectra, for different values of $K_{\rm G}$ (see legend) at $t = 3$.
 	The (left) vertical dashed line corresponds to the wavenumber $K_{\rm I}$ marking the transition from a Kolmogorov-like
 	$k^{-5/3}$ scaling  (indicated by the thick line as a guide to the eye) to one which follows a $k^{-3}$ scaling (indicated
 	by a thick and a dashed line as guides to the eye). The $k^{-3}$ scale terminates and a pre-thermalised
@@ -153,8 +153,8 @@ $\Delta_0\mathcal{H}(t)=1-\mathcal{H}(t)/\mathcal{H}(0)$,
 As was shown by Cichowlas~\textit{et al.}~\cite{Cichowlasetal2005}, the large-scales of the flow, with $k \ll
 K_{\rm G}$, follow a Kolmogorov scaling $k^{-5/3}$, indicated by the
 dashed black lines in Fig.~\ref{thrm-fig1}(a). Indeed this Kolmogorov scaling persists even when
-an equipartition spectrum kicks in as shown Fig.~\ref{thrm-fig1}(b). This suggests the co-existence
-of a turbulent regime and a partially thermalised small-scales. However, the
+an equipartition spectrum kicks in as shown in Fig.~\ref{thrm-fig1}(b). This suggests the co-existence
+of a turbulent regime and partially thermalised small-scales. However, the
 $k^{-5/3}$ spectrum gives way to a pseudo-dissipation range with $\mathbb{E}(k) \sim
 k^{-3}$ {(see Fig.~\ref{thrm-fig1}(a)). This is} consistent with findings
 reported earlier that suggest a steeper-than-Kolmogorov intermediate wavenumber
@@ -168,9 +168,9 @@ of this manuscript.
 
 This already suggests the existence of at least three time-scales. First, a cascade
 completion time $t_{\rm cas}$ when the nonlinear transfers have led to the largest velocity modes $K_{\rm G}$
-being non-zero unlike its initial $t = 0$ state. This is followed by a \textit{birth} timescale, $t_b > t_{\rm cas}$, when the first signatures of Galerkin-truncation, namely localised damped oscillatory structures~\cite{MuruganRay2023},
+being non-zero unlike their initial $t = 0$ state. This is followed by a \textit{birth} timescale, $t_b > t_{\rm cas}$, when the first signatures of Galerkin-truncation, namely localised damped oscillatory structures~\cite{MuruganRay2023},
 have appeared leading to an upturned, but not equipartitioned, energy spectrum at large modes.
-A third timescale, $t_{\rm th} > t_b$, corresponds to when thermalisation sets-in with a clear $k^2$ spectral
+A third timescale, $t_{\rm th} > t_b$, corresponds to when thermalisation sets in with a clear $k^2$ spectral
 range at the largest wavenumbers. Hence, in Fig~\ref{thrm-fig1}, panel (a) corresponds to times
 $t_b \lesssim t \lesssim t_{\rm th}$ whereas panel (b) is at times $t \gtrsim t_{\rm th}$.
 In a later section, we provide a heuristic way to estimate these timescales, and in particular their
@@ -184,7 +184,7 @@ Before we discuss the key results of our work, it is useful to briefly review
 the numerical studies of the Galerkin-truncated Euler equation and the
 understanding of thermalisation that have been developed so far.  The first
 DNSs of such systems~\cite{Cichowlasetal2005}, similar to what we do here,
-showed not just the phenomena of thermalisation but also that such partially
+showed not just the phenomenon of thermalisation but also that such partially
 thermalised states, as shown in Fig.~\ref{thrm-fig1}, could serve as a
 minimal model for turbulence with a $k^{-5/3}$ scaling range with the
 thermalised small-scales acting as an effective thermal bath. Indeed, studies
@@ -196,7 +196,7 @@ phase~\cite{BosBertoglio2006,KrstulovicBrachet2008,Krstulovicetal2009,Molfettaet
 More recently Murugan and Ray~\cite{MuruganRay2023} by using a combination of
 specially curated flows --- such as vortex sheets and tubes --- along with more
 generic initial conditions showed, in physical space, how thermalisation is
-triggered locally in solutions of the Galerkin-truncated Euler equation, initially through small scale oscillation of wavelengths proportional to
+triggered locally in solutions of the Galerkin-truncated Euler equation, initially through small scale oscillations of wavelengths proportional to
 $\nicefrac{1}{K_{\rm G}}$ which travel in directions normal to surfaces with
 the largest velocity gradients. This work focussed on what we now identify as the pre thermalised phase.
 In what follows, we identify the \textit{birth}
@@ -217,7 +217,7 @@ lead to a resonance effect birthing spatially localised symmetric bulge-like
 structures  --- christened \textit{tygers} --- at times $t_b \sim t_* - K_{\rm
 G}^{-2/3}$ which eventually trigger thermalisation on timescales $t_{\rm th}
 \sim K_{\rm G}^{-4/9}$~\cite{VenkataramanRay}.  ($t_*$ is the preshock time
-where the inviscid Burgers equation admits it first real singularity.) Many
+where the inviscid Burgers equation admits its first real singularity.) Many
 different aspects of these resonances, which are traced to finite-time blow-up
 of the inviscid Burgers equation and the associated shocks, were studied
 subsequently by several
@@ -227,15 +227,15 @@ authors~\cite{Pereiraetal2013,Leonietal2018,BrachetReview2022,Cartesetal2022,Kol
 
 We perform direct numerical simulations (DNSs) of the Galerkin-truncated Euler
 equation~\eqref{thrm-eq:GTE_FS} by using a fully-dealiased pseudo-spectral method
-with a fourth order Runge-Kutta scheme for time-marching on triply-periodic
+with a fourth order Runge-Kutta scheme for time-marching on a triply-periodic
 cube of length  $2\pi$. We consider five different resolutions with
 collocation points $N_g^3 = 64^3, 128^3, 256^3, 512^3$ and $1024^3$. This allows us to
 explore 5 different values of the Galerkin-truncation wavenumber, $21 \le
 K_{\rm G} \le 341$. The time-step $10^{-3} \le \Delta t \le 10^{-4}$
 is chosen separately for each resolution to ensure numerical stability. We choose an
 initial (incompressible) velocity field ${\bf u}_0$ such that kinetic energy is concentrated at the
-largest scales at $t = 0$. Our numerical scheme and choice of $\Delta t$ ensures that the
-initial kinetic energy per unit mass $\mathbb{E}$ and Helicity $\mathcal{H}$ is conserved for all times, within numerical errors. {To verify this in our simulations, we compute the relative error
+largest scales at $t = 0$. Our numerical scheme and choice of $\Delta t$ ensure that the
+initial kinetic energy per unit mass $\mathbb{E}$ and helicity $\mathcal{H}$ are conserved for all times, within numerical errors. {To verify this in our simulations, we compute the relative error
 $\Delta_0\mathbb{E}(t)=1-\mathbb{E}(t)/\mathbb{E}(0)$ between the initial energy and its value at
 time $t$. An analogous definition is used for the helicity
 $\mathcal{H}$. The time evolution of these errors, shown in the inset of
@@ -244,7 +244,7 @@ conserved to high numerical accuracy throughout the simulation.}
 
 Somewhat paradoxically --- given the relative importance of the Euler equation ---  and unlike the 1D Burgers equation,
 several questions remain open. Some of them, which  relate to the onset of thermalisation and indeed the
-pre and partially thermalised phase illustrated in Figs.~\ref{thrm-fig1}(a) and (b), respectively,  are now addressed over
+pre and partially thermalised phases illustrated in Figs.~\ref{thrm-fig1}(a) and (b), respectively,  are now addressed over
 the next two sections.
 
 \section{The $k^{-3}$ spectrum and {a constant Flux}}
@@ -256,7 +256,7 @@ the pseudo-dissipation range $k^{-3}$ scaling, for $K_{\rm I} \le k \le K_{\rm G
 It is important to caveat this by stressing that there is no {viscous}
 dissipation in the Galerkin-truncated Euler equation. It is a conservative
 system with a Hamiltonian description and conserves energy exactly. The thermalised scales do not dissipate but merely act as a thermal bath for the
-larger scales to cascade its energy into. Our use of the word pseudo-dissipation
+larger scales to cascade their energy into. Our use of the word pseudo-dissipation
 range is sociological and borrows from the terminology used in fully developed
 turbulence for the transition scales between a $k^{-5/3}$ (up to intermittency
 corrections) inertial range and the true exponential dissipation range.
@@ -302,8 +302,8 @@ pseudo-dissipation range scaling, and a fuller theoretical understanding of this
 	% \includegraphics[width = 0.5\linewidth]{Fluxt6p0.png}
 	\includegraphics[width = \linewidth]{./figures/thermalization/Flux_allN_t3_t6.pdf}
 	\caption[Energy flux for different Galerkin-truncation wavenumbers]{Representative plots of the energy flux, for different values of $K_{\rm G}$ (see legend), at (a) $t = 3$ and
-	(b) $t = 6$. The solid black curve,  which overlay the data points in panel (b),
-	are obtained from a theoretical estimate of $\Pi$ (see text) and provide a reasonable approximate of the flux for large $k$ and $K_{\rm G}$.}
+	(b) $t = 6$. The solid black curves,  which overlay the data points in panel (b),
+	are obtained from a theoretical estimate of $\Pi$ (see text) and provide a reasonable approximation of the flux for large $k$ and $K_{\rm G}$.}
 	\label{thrm-fig2}
 \end{figure}
 
@@ -325,7 +325,7 @@ transfer $T (k) = \frac{dC}{dt}k^2$ relates trivially to the time variation of
 this spectrum, and which, in turn relates to the energy flux $\Pi (k) =
 \sum_{k^\prime = k}^{K_{\rm G}}  T(k')\approx \nicefrac{1}{3}\frac{dC}{dt}\left [
 	K_{\rm G}^3 - k^3\right ]$. In Fig.~\ref{thrm-fig2}(b), we overlay on
-our DNSs data this theoretical curve
+our DNS data this theoretical curve
 %(with $\frac{dC}{dt}$ obtained from the spectra measurements)
 and find a convincing match with the flux
 measurements from our simulations. However, at earlier times, such as the one shown in
@@ -335,13 +335,13 @@ Fig.~\ref{thrm-fig2}(a), this theoretical curve cannot predict the lack of a cle
 
 We now address the question of the various timescales in the dynamics of
 thermalisation and how they depend on $K_{\rm G}$. We recall that this question
-was answered for the 1D Burgers equation, and the timescale $t_b$ and $t_{\rm
+was answered for the 1D Burgers equation, and the timescales $t_b$ and $t_{\rm
 th}$ were estimated semi-analytically through the idea of
 resonances~\cite{RayetalTygers2011} for the former, and Reynolds
 stresses~\cite{VenkataramanRay} for the latter. Unfortunately, such tools are
 not available at our disposal for the question of thermalisation in the Euler
 equation~\cite{MuruganRay2023}. Furthermore, in this problem we also deal with
-the cascade-completion time $t_{\rm cas}$, the analog of which for the Navier-Stokes
+the cascade-completion time $t_{\rm cas}$, the analogue of which for the Navier-Stokes
 equation is a well studied
 problem~\cite{Brachetetal1983,HerringKerr1993,RayetalEPJB}.
 
@@ -358,7 +358,7 @@ $\mathcal{Z} = \sum_k k^2 \mathbb{E}(k)$. Given the sensitivity of the enstrophy
 excitations, $\mathcal{Z}$ grows in time as the energy cascade kicks in and higher
 wavenumbers get excited. This process is consistent with what is known for
 (decaying) simulations of the Navier-Stokes equation as well~\cite{Brachetetal1983}. However, there is
-a critical difference. In the Navier-Stokes, $\mathcal{Z}$ reaches a maximum at
+a critical difference. In the Navier-Stokes equation, $\mathcal{Z}$ reaches a maximum at
 $t_{\rm cas}$ and subsequently decays with time as the total energy of the system
 decays in the absence of
 forcing~\cite{Brachetetal1983,HerringKerr1993,RayetalEPJB}. For our problem
@@ -378,7 +378,7 @@ $\mathcal{C}_\infty = 6\mathbb{E}_0 [(K_{\rm G})(K_{\rm G}+1)(2K_{\rm G} + 1)]^{
 By using this, it is trivial to show that, for large $K_{\rm G}$,  the
 saturation value $\mathcal{Z}_{\infty} =  \nicefrac{3}{5}\mathbb{E}_0 K_{\rm G}^2$. In Fig.~\ref{thrm-fig3}(a) we plot
 $\mathcal{Z}_{\infty}$, as dashed horizontal lines, to see how the system evolves to
-the fully thermalisation phase.
+the fully thermalised phase.
 
 Unlike the Navier-Stokes equation, $\mathcal{Z}$ is not an ideal
 metric for estimating $t_{\rm cas}$. Of course, one possibility is to estimate the time when
@@ -398,7 +398,7 @@ is somewhat inaccurate in simulations where the data is saved at discrete time i
 cascade-completion time-scale $t_{\rm cas}$, and find, in Fig.~\ref{thrm-fig3}(b), a
 logarithmic scaling of $t_{\rm cas} \sim \log N_g$.
 
-The cascade completion time $t_{\rm cas}$ does not indicate the onset time for thermalisation, $t_{\rm th}$, or indeed the time $t_b$ at which the precursor to thermalisations show up:
+The cascade completion time $t_{\rm cas}$ does not indicate the onset time for thermalisation, $t_{\rm th}$, or indeed the time $t_b$ at which the precursors to thermalisation show up:
 $t_{\rm cas} < t_b < t_{\rm th}$.  Murugan and Ray~\cite{MuruganRay2023} had shown that
 for the truncated Euler equations the first signs of the solution being
 \textit{different} from $\nu \to 0$ Navier-Stokes solutions are localised,
@@ -406,13 +406,13 @@ monochromatic oscillatory structures which emerge \textit{out of the blue} in
 physical locations proximate to structures with the steepest gradients. These
 structures, constituting the pre-thermalised phase, are \textit{born} at times $t_b$ and eventually trigger
 thermalisation with the energy for modes beyond $K_{\rm th}$
-equipartioned at times $t \gtrsim t_{\rm th}$. This two-step trigger, resulting in a dual timescale,
+equipartitioned at times $t \gtrsim t_{\rm th}$. This two-step trigger, resulting in a dual timescale,
 is reminiscent of thermalisation
 in the one-dimensional Galerkin-truncated Burgers equation.
 
 We test this idea on the data from our DNSs. Careful observations suggest that
 at times soon after $t_{\rm cas}$, well before the first signs of an incipient
-equipartition spectrum is detectable, the $k^{-3}$ scaling extends all the way
+equipartition spectrum are detectable, the $k^{-3}$ scaling extends all the way
 to $K_{\rm G}$. In time, the ultra-violet end of the spectrum starts to bend
 upward, but not yet equipartitioned, over a time window $t_b \leq t \lesssim
 t_{\rm th}$ constituting the pre thermalised phase.  We see an example of this
@@ -423,7 +423,7 @@ in the inset of Fig.~\ref{thrm-fig3}(b).
 	% \includegraphics[width = 0.32\linewidth]{time_scalestbtc.png}
 	% \includegraphics[width = 0.32\linewidth]{gamma.png}
 	\includegraphics[width = \linewidth]{./figures/thermalization/enstrophyvstime_time_scalestbtc_gamma.pdf}
-	\caption[Enstrophy growth, cascade timescales, and the thermalization timescale]{(a) A plot of the enstrophy $\mathcal{Z}$ versus time for different Galerkin-truncation wavenumbers $K_{\rm G}$ showing the growth
+	\caption[Enstrophy growth, cascade timescales, and the thermalisation timescale]{(a) A plot of the enstrophy $\mathcal{Z}$ versus time for different Galerkin-truncation wavenumbers $K_{\rm G}$ showing the growth
 	and $K_{\rm G}$ dependent saturation at $\mathcal{Z}_\infty$, indicated by the horizontal dashed lines (see text). At short times the curves
 	for different $K_{\rm G}$ collapse, and as smaller scales get excited, they separate.
 	(b) The timescales for cascade completion $t_{\rm cas}$ (triangles), and the \textit{birth} $t_b$ (stars) of the localised oscillatory structures which eventually trigger thermalisation plotted against $N_g$. The linear curves in the semilog plot suggest that both these timescales depend
@@ -434,7 +434,7 @@ in the inset of Fig.~\ref{thrm-fig3}(b).
 	\label{thrm-fig3}
 \end{figure}
 
-A simplistic formulation of when the $k^{-3}$ gives way to a rising
+A simplistic formulation of when the $k^{-3}$ spectrum gives way to a rising
 spectrum in the pre thermalised phase is to estimate
 the time $t_b$ at which the energy of the largest mode $\mathbb{E}(K_{\rm G}) \gtrsim C
 K_{\rm G}^{-3}$. The time-dependent constant $\mathcal{C}$ is
@@ -460,15 +460,15 @@ range is irrelevant for the reason discussed above. What is important is how
 $\gamma$ approaches 2 for different $K_{\rm G}$. Within statistical errors in the
 measurement of $\gamma$, our results suggest that $t_{\rm th}$ is independent
 of or only weakly dependent on $K_{\rm G}$. %This suggests that the thermalisation time $t_{\rm th}$ is, unlike the 1D Burgers problem, independent of $K_{\rm G}$.
-{This is unlike what is known for the analogous  problem in the 1D Burgers equation where the thermalization timescale scales as $K_{\rm G}^{-4/9}$~\cite{VenkataramanRay}}.
+{This is unlike what is known for the analogous  problem in the 1D Burgers equation where the thermalisation timescale scales as $K_{\rm G}^{-4/9}$~\cite{VenkataramanRay}}.
 
-It useful to add a caveat here. While ideally, the time for the onset of
+It is useful to add a caveat here. While ideally, the time for the onset of
 thermalisation ought to be estimated with as small a percentage $\mathcal{X}$
 as possible, a numerically trustable fit over a self-similar spectrum
 constrains us on the smallest  $\mathcal{X}$ that we can practically use.
 Thus we confirm the conclusion $t_{\rm th} \sim K_{\rm G}^0$ by varying
 $5\% \le \mathcal{X} \le 20\%$; in the inset of Fig.~\ref{thrm-fig3}(c) we
-show a plot of $\gamma$ for $\mathcal{X} =  15\%$ which leads to same conclusion as before.
+show a plot of $\gamma$ for $\mathcal{X} =  15\%$ which leads to the same conclusion as before.
 
 \section{Outlook \& Perspective}
 
@@ -482,7 +482,7 @@ systems have very little to do with turbulence. This is only partially true.
 For problems more directly relevant to natural or experimental turbulent flows,
 one of the successes of such solutions has been in providing
 \textit{an} explanation~\cite{FrischetalBottleneck2008,FrischetalBottleneck2013}
-for the bottleneck phenomenon~\cite{Falkovich1994,Lohse1995}. A bump between the
+for the bottleneck phenomenon~\cite{Falkovich1994,Lohse1995}, a bump between the
 inertial and dissipative ranges in the compensated $k^{5/3} \mathbb{E}(k)$ energy
 spectrum in turbulence~\cite{Pak1991,SheJackson1993,Gotohetal2002,Kurien2004,Verma2007,Mininni2008,Ishihara2009,Donzis2010}.
 
@@ -493,7 +493,7 @@ higher-order hyperviscous terms will converge to the Galerkin-truncated
 equation~\cite{FrischetalBottleneck2008,BanerjeeRayHyperviscosity2014} and hence lead to the non-monotonic
 energy pile up --- bottleneck --- between the inertial and far dissipation ranges.
 Likewise, a more generalised form of the Galerkin projection --- the so-called
-decimation projector~\cite{FrischetalDecimation2012} --- have been used to
+decimation projector~\cite{FrischetalDecimation2012} --- has been used to
 address questions of
 intermittency~\cite{Lanotte2015,Buzzicottietal2016Burgers,Buzzicotti2016NS} and
 irreversibility~\cite{Ray2018,Picardoetal2020} which remain central to the
@@ -503,7 +503,7 @@ regimes of such equations~\cite{MKV2024}.
 
 A more involved aspect of studies of Galerkin-truncated systems comes from numerical
 investigations for potential finite-time singularities in the Euler equation
-which inevitably tackle such questions. This is because a spectral (numerical) approach to solving equations such as the Navier-Stokes for turbulence naturally lead to solving the Galerkin-truncated equation when $\nu = 0$.
+which inevitably tackle such questions. This is because a spectral (numerical) approach to solving equations such as the Navier-Stokes for turbulence naturally leads to solving the Galerkin-truncated equation when $\nu = 0$.
 Hence, as reported by Bustamante and Brachet~\cite{BustamanteBrachet2012}, and
 more recently for the axisymmetric problem by Pandit and collaborators~\cite{Kolluruetal2022,KolluruPandit2024,KolluruetalJCP2024},
 singularity tracking through techniques such as the analyticity strip
@@ -519,7 +519,7 @@ wavelet-based regularisation and denoising procedures which selectively remove
 such small-scale oscillations~\cite{Nguyen2009,Fargeetal2017,Pereira2022,PereiraSIAM2023}, and numerical studies
 suggesting the emergence of dissipative behaviour in carefully designed
 inviscid simulations~\cite{Fehnetal2022}.} This is unlike the 1D Burgers
-equation where a more concrete theory of how such questions can be tackled have
+equation where a more concrete theory of how such questions can be tackled has
 been reported~\cite{Muruganetal2020,Kolluruetal2024}. We hope that our work on
 the dynamics of thermalisation may spur more efforts in such directions. One
 possibility would be to identify in a coarse-grained manner, such as the one

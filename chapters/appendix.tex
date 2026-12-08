@@ -14,7 +14,7 @@
 
 %Equations \eqref{edwv-pv},\eqref{edwv-ug} can be summarized by expressing the geostrophic flow as a projection on the net flow by a projection operator $\mb{P}$, i.e.
 
-The linear geostrophic-ageostrophic decomposition we employed is similar to that used in several past studies in different configurations \citep{Bartello95, Embid_Majda_1998, Hernandez_Smith_Stechmann_2014, TD20, RT26}. This decomposition can be written as the projection of the full fields on to the geostrophic and the ageostrophic flow with a projection operator $\mb{P}$ as, 
+The linear geostrophic-ageostrophic decomposition we employed is similar to that used in several past studies in different configurations \citep{Bartello95, Embid_Majda_1998, Hernandez_Smith_Stechmann_2014, TD20, RT26}. This decomposition can be written as the projection of the full fields onto the geostrophic and the ageostrophic flow with a projection operator $\mb{P}$ as, 
 \begin{align}
 \label{edwv-buprj}
 \begin{split}
@@ -53,7 +53,7 @@ The linear geostrophic-ageostrophic decomposition we employed is similar to that
 	\end{bmatrix} \ ,
 \end{split}
 \end{align}
-where $\mb{I}_4$ is the $4$ dimensional identity matrix. The equivalent relations in the spectral space for \eqref{edwv-buprj} is 
+where $\mb{I}_4$ is the $4$ dimensional identity matrix. The equivalent relations in the spectral space for \eqref{edwv-buprj} are
 \begin{align}
 \label{edwv-sbuprj}
 \begin{split}
@@ -99,14 +99,14 @@ where $\hat{.}$ denotes quantities in spectral space. From the definition in \eq
  \hat{e}\left( \vec{k}_h, k_z,t \right) = \frac{1}{2}\left( |\hat{u}|^2 + |\hat{v}|^2 + \frac{|\hat{w}|^2}{\AR^2} + |\hat{b}|^2\right) \ ,
  \end{split}
 \end{align}
-And upon splitting the net flow into geostrophic and ageostrophic components, we get 
+and upon splitting the net flow into geostrophic and ageostrophic components, we get 
 \begin{align}
  % \label}
  \begin{split}
  \hat{e}\left( \vec{k}_h, k_z,t \right) =& \hat{e}_g\left( \vec{k}_h, k_z,t \right) + \hat{e}_a\left( \vec{k}_h, k_z,t \right)+ \op{Re}\left( \hat{u}_g^* \hat u_a + \hat{v}_g^* \hat v_a + \frac{\hat{w}_g^* \hat w_a}{\AR^2} + \hat{b}_g^* \hat b_a\right) \ , 
  \end{split}
 \end{align}
-where $\hat{e}_g$ and $\hat{e}_a$ are the geostrophic and ageostrophic energy at wavenumber $(\vec{k}_h, k_z)$ with the definition given in \eqref{edwv-e3d}. Noting $\hat{w}_g = 0$, the cross terms in the energy vanish using \eqref{edwv-sbuprj}, 
+where $\hat{e}_g$ and $\hat{e}_a$ are the geostrophic and ageostrophic energies at wavenumber $(\vec{k}_h, k_z)$ with the definition given in \eqref{edwv-e3d}. Noting $\hat{w}_g = 0$, the cross terms in the energy vanish using \eqref{edwv-sbuprj}, 
 \begin{align}
  % \label{}
  \begin{split}
@@ -128,7 +128,7 @@ where $\hat{e}_g$ and $\hat{e}_a$ are the geostrophic and ageostrophic energy at
  \end{split}
 \end{align}
 
-Above result implies that the net energy of the flow  splits exactly into contributions  from the geostrophic and the ageostrophic components at each wavenumber, without any cross terms. In other words, the linear decomposition above is an orthogonal one. We used this property to split the energy and the spectral flux of the net flow into geostrophic and ageostrophic components.
+The above result implies that the net energy of the flow  splits exactly into contributions  from the geostrophic and the ageostrophic components at each wavenumber, without any cross terms. In other words, the linear decomposition above is an orthogonal one. We used this property to split the energy and the spectral flux of the net flow into geostrophic and ageostrophic components.
 
 \section{Orthogonality of the slow-fast decomposition}\label{edwv-sfdet}
 
@@ -174,18 +174,18 @@ Specifying a geostrophic pressure $f_{p_g}$, the geostrophic velocity field is g
 	\vec{f}_{v_g} = \bsh z \times \grad{f_{p_g}}\qquad; \qquad f_{w_g} = 0 \qquad,\mbox{ and}\qquad f_{b_g} = \frac{\partial f_{p_g}}{\partial z} \ .
 \end{split}
 \end{align}
-Thus, to force the geostrophic flow, we initialize a pressure field $f_{p_g}$ in the spectral space with $k = \sqrt{k_h^2 + k_z^2}< 6$, and define the geostrophic forcing $\vec{f}_{v_g}, \ f_{w_g}, \  f_{b_g}$ as 
+Thus, to force the geostrophic flow, we initialise a pressure field $f_{p_g}$ in the spectral space with $k = \sqrt{k_h^2 + k_z^2}< 6$, and define the geostrophic forcing $\vec{f}_{v_g}, \ f_{w_g}, \  f_{b_g}$ as 
 \begin{align}
 % \label{}
 \begin{split}
 	\Big(\vec{F}_{v_g},F_{w_g}, F_{b_g}\Big)(x,y,z,t) = A_g\Big(\vec{f}_{v_g},0,f_{b_g}\Big)(x,y,z)\Theta\left(E_c^g - E_g(t)\right) \ ,
 \end{split}
 \end{align}
-where $E_g(t)$ is the instantaneous geostrophic energy of the flow field and $A_g$is the amplitude of the forcing. $E_c^g =4$ is the critical energy above which the geostrophic forcing vanishes. 
+where $E_g(t)$ is the instantaneous geostrophic energy of the flow field and $A_g$ is the amplitude of the forcing. $E_c^g =4$ is the critical energy above which the geostrophic forcing vanishes. 
 
 
 \subsection{Ageostrophic forcing}
-We followed a similar prescription for the tidal forcing. Given, an ageostrophic pressure field $\hat{f}_{p_a}$ in the spectral space, a plane wave solution of the linear inviscid part  of \eqref{edwv-bsnq} satisfies
+We followed a similar prescription for the tidal forcing. Given an ageostrophic pressure field $\hat{f}_{p_a}$ in the spectral space, a plane wave solution of the linear inviscid part  of \eqref{edwv-bsnq} satisfies
 \begin{align}
 \label{edwv-linwv}
 \begin{split}
@@ -247,7 +247,7 @@ where $\vec{u} = (u,v,w)$ is the full three dimensional velocity. Above, we used
  \t{\Dp{\phi}{t}{}} = \Dp{\t{\phi}}{t}{} \ ; \ \t{\Dp{\phi}{x_i}{}} = \Dp{\t{\phi}}{x_i}{} \ . 
  \end{split}
 \end{align}
-Applying the filter on \eqref{edwv-bsnqsc} gives us large-scale flow evolution equations as 
+Applying the filter on \eqref{edwv-bsnqsc} gives us the large-scale flow evolution equations as 
 \begin{align}
 \label{edwv-feq}
  \begin{split}
@@ -263,7 +263,7 @@ where $u_i$ forms a component of the three-dimensional velocity in the scaled co
  \t{e} = \frac{1}{2}\left(\t{u}_i \t{u}_i + \t{b}~\t{b} \right) \ , 
  \end{split}
 \end{align}
-and we can get an evolution equation of $\t{e}$ by summing the dot product of the velocity equation in \eqref{edwv-feq} with $\tilde u_i$ and buoyancy equation in \eqref{edwv-feq} with $\tilde b_i$. The energy equation so obtained is 
+and we can get an evolution equation of $\t{e}$ by summing the dot product of the velocity equation in \eqref{edwv-feq} with $\tilde u_i$ and the buoyancy equation in \eqref{edwv-feq} with $\tilde b_i$. The energy equation so obtained is 
 \begin{align}
  % \label{}
  \begin{split}
@@ -304,7 +304,7 @@ To obtain \eref{int-caus_cond}, we extend the procedure outlined by \cite{meiboh
 \quad z_2 = \Tr{\mb{Z}^2}; \quad \mathfrak{d} =  \det{\mb{Z}},
 \end{split}
 \end{align}
-we can write coupled algebraic equations for $\delta,z_2,\text{ and }\mathfrak{d}$ in terms of $Q$ and $R$ by taking different powers of \eref{int-root-eq}, taking their trace, and using Cayley-Hamilton theorem. Further, eliminating $z_2$ and $\mathfrak{d}$, and defining  $\delta \equiv \pm \sqrt{\chi} - 3\alpha/2$, we get, after some algebra
+we can write coupled algebraic equations for $\delta,z_2,\text{ and }\mathfrak{d}$ in terms of $Q$ and $R$ by taking different powers of \eref{int-root-eq}, taking their trace, and using the Cayley-Hamilton theorem. Further, eliminating $z_2$ and $\mathfrak{d}$, and defining  $\delta \equiv \pm \sqrt{\chi} - 3\alpha/2$, we get, after some algebra
 \begin{align}
 \begin{split}
    & \left(\chi^2 + \frac{a_2 }{2}\chi + a_0\right)^2 +  \chi\left(a_1 - a_2a_0\right) = 0, \quad {\rm where} \label{int-pol4}\\
@@ -323,11 +323,11 @@ The condition for caustics reduces to not having any positive root of $\chi$ in 
 
 \textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EXS4TQknhbJIkFp9oUu78FUBwCOYzjiOakzS09ai0bqH8Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=VLAmFk}{Video 2}:} Active Preferred-length dimers with $\alpha_{\rm act} =1$, $l = 0$, $\beta \sqrt{\tau/\Gamma} = 0.5$ in a point vortex flow.
 
-\textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EVu_8SMbr4xCo9drLsQOrsABtEuOLzmdwRygR-g2_Q2tXw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=baRa3i}{Video 3}:} Preferred-length dimers in turbulence with flow parameters given by Table I of methods section, and with $\alpha_{\rm act} = 1$, $\tau = 1$,  $l^{2}/\mathrm{w}_{0}^{2} = 0$, $\beta/\kappa = 23.6$, $236$, and $236$ (increasing from left to right). The intermediate values of activity $\beta/\kappa$ presents the regime of most pronounced caustics as shown in Fig. 3 (b). 
+\textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EVu_8SMbr4xCo9drLsQOrsABtEuOLzmdwRygR-g2_Q2tXw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=baRa3i}{Video 3}:} Preferred-length dimers in turbulence with flow parameters given by Table I of the methods section, and with $\alpha_{\rm act} = 1$, $\tau = 1$,  $l^{2}/\mathrm{w}_{0}^{2} = 0$, $\beta/\kappa = 23.6$, $236$, and $236$ (increasing from left to right). The intermediate values of activity $\beta/\kappa$ present the regime of most pronounced caustics as shown in Fig. 3 (b). 
 
 \textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EaiP5FhbPSlOoHMglHp1PMIBi9SDx6OliWZAHdjwiJgWdQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=VrTY5c}{Video 4}:} Preferred-length dimers in turbulence with $\alpha_{\rm act} = 1$, $\tau = 1$, $\beta/\kappa = 236$, and $l^{2}/\mathrm{w}_{0}^{2} = 0$ (left) and  $l^{2}/\mathrm{w}_{0}^{2} = 2 \times 10^{3}$ (right). Increasing the polar aligning parameter $l^{2}/\mathrm{w}_{0}^{2}$ intensifies the caustics [comparison between the middle column of Fig. 3 (a) \& (b)].
 
-\textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EYqxhl8LVJ5IojTW52UmihEBzxrnWmp4RkYoSyI0AeOnPw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6cctRD}{Video 5}:} Preferred-length dimers in turbulence with $\alpha_{\rm act} = 1$, $\tau = 1$, $\beta/\kappa = 236$, and $l^{2}/\mathrm{w}_{0}^{2} = 0$, where the pairs of particles whose trajectories intersect within the numerical time step $10^{-3}$ s are coloured red; showing extreme path-crossing events in the regions of high number density.
+\textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/EYqxhl8LVJ5IojTW52UmihEBzxrnWmp4RkYoSyI0AeOnPw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=6cctRD}{Video 5}:} Preferred-length dimers in turbulence with $\alpha_{\rm act} = 1$, $\tau = 1$, $\beta/\kappa = 236$, and $l^{2}/\mathrm{w}_{0}^{2} = 0$, where the pairs of particles whose trajectories intersect within the numerical time step $10^{-3}$ s are coloured red, showing extreme path-crossing events in the regions of high number density.
 
 \textbf{\href{https://office365stanford-my.sharepoint.com/:v:/g/personal/rchajwa_stanford_edu/ESqNMTQ2hSlPrDQBZeIoUU4BEBzXHlOKGJ5iombDW8EURQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZQwgGN}{Video 6}:} Preferred-length dimers in turbulence with $\alpha_{\rm act} = 1$, $\tau = 1$, $\beta/\kappa = 236$, $l^{2}/\mathrm{w}_{0}^{2} = 0$,  and non-dimensional noise strength $\sqrt{2D_\eta/\mathrm{w}_{0}^2\kappa} = 9.19$.
 
@@ -359,11 +359,11 @@ PNAS, vol. 113, no. 31, pp. 8624–8629, (2016) \cite{doi:10.1073/pnas.160230711
 \caption[Organism data used in the motility figure]{Data used to make Fig.1 (a)}
 \end{table*}
 
-The Table \ref{act-AOUPvortex} is a compilation of data-sets published previously by other researchers (source is given in the table). Each creature type exhibits a distribution of size and swimming speed. We use the average value from the known data. There is limited data on the size and swimming statistics of marine bacteira; we use the data for \textit{Vibrio alginolyticus}, which is studied due to its bio-medical importance. 
+Table \ref{act-AOUPvortex} is a compilation of data-sets published previously by other researchers (source is given in the table). Each creature type exhibits a distribution of size and swimming speed. We use the average value from the known data. There is limited data on the size and swimming statistics of marine bacteria; we use the data for \textit{Vibrio alginolyticus}, which is studied due to its bio-medical importance. 
 
 \section{Active Hookean Dimer in a Point Vortex}
 \label{act-AOUPvortex}
-In the absence of external force field $\vec{F}_{\rm ext}$, and redefining a flow-dependent relaxation time, $\tilde{\tau}_{\rm act}^{-1} \equiv \mathbb{I}/\tau - ( \alpha_{\rm act} \, \mathbf{S} + \mathbf{A} \,)$, gives the equation
+In the absence of an external force field $\vec{F}_{\rm ext}$, and redefining a flow-dependent relaxation time, $\tilde{\tau}_{\rm act}^{-1} \equiv \mathbb{I}/\tau - ( \alpha_{\rm act} \, \mathbf{S} + \mathbf{A} \,)$, gives the equation
 \begin{equation}
 \frac{d \vec{v}}{dt} - \vec{v}\cdot\nabla \vec{u} = \,(\vec{u} - \vec{v}) \cdot \tilde{\tau}_{\rm act}^{-1}.
 \label{act-eqn:4}
@@ -457,7 +457,7 @@ where $\tilde{\beta} \equiv \beta \sqrt{\tau/{\tilde{\Gamma}}}$ is the non-dimen
 & - \frac{\tilde{\beta}^2(1+\alpha_{\rm act})\, v_{r}}{r^{3}} \label{act-abp_omega}.
 \end{align}
 
-By calculating the divergence of crossing time, for a fixed $\tilde{\beta} =1.0$, we get the caustics phase in the $r-\alpha_{\rm act}$ plane, similar to the hookean case. We find that rigid spheroidal microswimmers  \cite{Stark2012, Stark2016} in vortical flow also display caustics, which we do not explore here.
+By calculating the divergence of crossing time, for a fixed $\tilde{\beta} =1.0$, we get the caustics phase in the $r-\alpha_{\rm act}$ plane, similar to the Hookean case. We find that rigid spheroidal microswimmers  \cite{Stark2012, Stark2016} in vortical flow also display caustics, which we do not explore here.
 
 \begin{figure}[t]
 \begin{center}
@@ -468,14 +468,14 @@ By calculating the divergence of crossing time, for a fixed $\tilde{\beta} =1.0$
 \end{figure}
 \section{Number density fluctuation, clustering and collisions}
 \label{act-denflu}
-Local number density fluctuations can be used as a statistical measure for the intensity of caustic-induced clustering. The space is numerically discretized into $N_{\rm bin} \times N_{\rm bin}$ cells such that there is on an average 1 particle per cell in the initial uniformaly random state
+Local number density fluctuations can be used as a statistical measure for the intensity of caustic-induced clustering. The space is numerically discretised into $N_{\rm bin} \times N_{\rm bin}$ cells such that there is on average 1 particle per cell in the initial uniformly random state
 \begin{equation}
     {\Delta \rho_{ij}}^{2} = \frac{1}{N_{\rm bin}^2}\sum_{i,j} (\rho_{ij} - 1)^{2}.
 \end{equation}
-Here, $i,j$ are the cell index corresponding to a given spatial location. The initial state itself contributes a residual density fluctuation, which we subtract to obtain purely caustic-induced clustering. 
-To measure collisions, we find pairs of particles whose trajectories intersect within the numerical time step $\Delta t = 10^{-3}$, as shown in \ref{act-fig:collision}. Such particles are colored red in Supplementary Video 5; where we one finds that the regions with high number-density coincide with the crossing of particle trajectories.
+Here, $i,j$ are the cell indices corresponding to a given spatial location. The initial state itself contributes a residual density fluctuation, which we subtract to obtain purely caustic-induced clustering. 
+To measure collisions, we find pairs of particles whose trajectories intersect within the numerical time step $\Delta t = 10^{-3}$, as shown in Fig. \ref{act-fig:collision}. Such particles are coloured red in Supplementary Video 5, where one finds that the regions with high number-density coincide with the crossing of particle trajectories.
 
-\chapter{Variation in the growth of lucky drops in turbulent clouds compared to its size}
+\chapter{Variation in the growth of lucky drops in turbulent clouds compared to their size}
 
 % \section{Polydisperse droplet growth in the outer region of point vortex}
 % Despite continuously centrifuging, monodisperse inertial particles do not form caustics in the outer region of the point vortex. The outer region, starts around $\text{O}(\sqrt{\Gamma\tau_p/2\pi})$ distance from the vortex origin,  gives minimal radial acceleration to the inertial particles. However, particles of different sizes can still collide because they differ in centrifugation velocity. Here we study that growth rate of centrifuging polydisperse particles. Like in the text, we consider two kinds of particles, a continuum of small particles, and a single big drop. We wish to obtain growth rate of the big drop as a function of time in these regions.
@@ -650,9 +650,9 @@ Clipping the negative values to zero in the spectral evolution of the number den
     \partial_t g + v_s\cdot\grad{g} = - \div{v_s}.
 \end{split}
 \end{align}
-The output of such evolution ensures that $n_s\geq 0$. However, there are two more problems with this method. First, values can go to $\pm \infty$ which a spectral code will then spread to everywhere. The fix is to set a lower limit (corresponding to machine precision in $n_s$) and a upper limit (corresponding to the maximum number of particles in a cell) of $g$ in the simulation. One can then rescale the entire $g$ to preserve the mean like before.
+The output of such evolution ensures that $n_s\geq 0$. However, there are two more problems with this method. First, values can go to $\pm \infty$ which a spectral code will then spread to everywhere. The fix is to set a lower limit (corresponding to machine precision in $n_s$) and an upper limit (corresponding to the maximum number of particles in a cell) of $g$ in the simulation. One can then rescale the entire $g$ to preserve the mean like before.
 
-The second problem is more severe. Positive errors in $g$ gets exponentiated in $n_s$. Thus, the field $n_s$ may be wildly wrong. Indeed, this happens, as one can see in Fig. \ref{lucky-log_comp}. Comparing to the $n_s$ fields evolved with clipping and rescaling, it produces fluctuations in orders of magnitude more.
+The second problem is more severe. Positive errors in $g$ get exponentiated in $n_s$. Thus, the field $n_s$ may be wildly wrong. Indeed, this happens, as one can see in Fig. \ref{lucky-log_comp}. Compared to the $n_s$ fields evolved with clipping and rescaling, it produces fluctuations orders of magnitude larger.
 % \begin{figure}
 % 	\begin{center}
 % 		\includegraphics[width=\linewidth]{plots/log_comp.png}
@@ -661,14 +661,14 @@ The second problem is more severe. Positive errors in $g$ gets exponentiated in 
 % \label{lucky-log_comp}
 % \end{figure}
 
-Another alternate, suggested by ChatGPT and Claude, where the  general version is given by \cite{cai2024}. In case where only the mean or the first moment of the field needs to be conserved, the algorithm reduces to as follows. Find an $s^*$ such that $\mean{\texttt{ClipZero}(\t{n} + s^*)} = 1$ where $\t{n}$ can have negative values. This $s^{*}$ can be found by constructing $h(s) = \mean{\texttt{ClipZero}(\t{n} + s)} -1$ and finding the root of $h(s)$ using Newton-Rhapson method. The initial condition for the root is simple $s_0 = 0$, as for a field with no negative values $s^* = 0$. This is slightly different from the current clipping that we are doing. And, Fig. \ref{lucky-comp-cai-v-my-unclipped} shows a comparison of the unclipped v existing clipping v new clipping of \cite{cai2024}. The new clipping adds more energetic aliased modes, but diminishes less fluctuations than the old method.
+Another alternative, suggested by ChatGPT and Claude, has a general version given by \cite{cai2024}. In the case where only the mean or the first moment of the field needs to be conserved, the algorithm reduces to the following. Find an $s^*$ such that $\mean{\texttt{ClipZero}(\t{n} + s^*)} = 1$ where $\t{n}$ can have negative values. This $s^{*}$ can be found by constructing $h(s) = \mean{\texttt{ClipZero}(\t{n} + s)} -1$ and finding the root of $h(s)$ using the Newton-Raphson method. The initial condition for the root is simple, $s_0 = 0$, as for a field with no negative values $s^* = 0$. This is slightly different from the current clipping that we are doing. And, Fig. \ref{lucky-comp-cai-v-my-unclipped} shows a comparison of the unclipped v existing clipping v new clipping of \cite{cai2024}. The new clipping adds more energetic aliased modes, but diminishes the fluctuations less than the old method.
 
 \begin{figure}
 \begin{minipage}{0.45\textwidth}
     \begin{center}
 		\includegraphics[width=\linewidth]{./figures/polydisperse/log_comp.png}
 	\end{center}
-\caption[Fluctuations from the logarithmic and the clipped continuity equation]{Comparing fluctuations in of evolution of $g$ in Eq. \eqref{lucky-log-cont} v continuity equation of Eq. \eqref{mass-cont} and clipping. The fluctuations differ by orders of magnitude and is mostly incorrect. }
+\caption[Fluctuations from the logarithmic and the clipped continuity equation]{Comparing fluctuations in the evolution of $g$ in Eq. \eqref{lucky-log-cont} v continuity equation of Eq. \eqref{mass-cont} and clipping. The fluctuations differ by orders of magnitude and are mostly incorrect. }
 \label{lucky-log_comp}
 \end{minipage}
 \hfill
@@ -676,12 +676,12 @@ Another alternate, suggested by ChatGPT and Claude, where the  general version i
     \begin{center}
 		\includegraphics[width=\linewidth]{./figures/polydisperse/comp-cai-v-my-unclipped.png}
 	\end{center}
-    \caption[Number density spectra for the unclipped field and two clipping schemes]{Comparison of the number density spectra of unclipped (\textcolor{Green}{green}) old clipping mechanism (\textcolor{red}{red}) and that of \cite{cai2024}(\textcolor{blue}{blue}).}
+    \caption[Number density spectra for the unclipped field and two clipping schemes]{Comparison of the number density spectra of unclipped (\textcolor{Green}{green}), old clipping mechanism (\textcolor{red}{red}) and that of \cite{cai2024}(\textcolor{blue}{blue}).}
     \label{lucky-comp-cai-v-my-unclipped}
 \end{minipage}
 \end{figure}
 
-Yet another way, suggested by Rama, is not to clip the number density after it goes to zero, but before that. Once the number-density (which is a continuous variable) dips below the value of $1$ particle in a grid i.e., $n(x) < 1/(\Delta x\Delta y\Delta z)$, impose $n(x)\equiv 0$. This method is rooted in reality, but unfortunately decreases the fluctuations even further, as seen Fig. \ref{lucky-clipping-comp}
+Yet another way, suggested by Rama, is not to clip the number density after it goes to zero, but before that. Once the number-density (which is a continuous variable) dips below the value of $1$ particle in a grid i.e., $n(x) < 1/(\Delta x\Delta y\Delta z)$, impose $n(x)\equiv 0$. This method is rooted in reality, but unfortunately decreases the fluctuations even further, as seen in Fig. \ref{lucky-clipping-comp}
 \begin{figure}
 	\begin{center}
 		\includegraphics[width=\linewidth]{./figures/polydisperse/clipping-comp.png}
