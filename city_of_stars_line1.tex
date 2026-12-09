@@ -1,0 +1,37 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{musixtex}
+\begin{document}
+\begin{music}
+\parindent0pt
+\instrumentnumber{1}
+\setstaffs1{2}
+\setclef1\bass
+\nobarnumbers
+\elemskip=5pt
+\let\extractline\hbox
+\startextract
+% bar 5
+\Notes\Ibu0GN3\qb0G\qb0{_I}\qb0K\itieu0N\tqh0N%
+\ttie0\Ibl0NK3\qb0{NNM}\tqb0K%
+|\Ibu1Nd3\qb1{Na}\qb1{_b}\itied1d\tqh1d%
+\ttie1\qup d\sk\sk\ds\en%
+\bar%
+% bar 6
+\Notes\Ibl0Jc3\qb0{JLN}\itieu0c\tqb0c%
+\ttie0\Ibl0cN3\qb0{cc}\qb0{_b}\tqb0N%
+|\qp\sk\Ibu1ef1\qb1e\tqh1f%
+\Ibu1dd3\qb1{dec}\itied1d\tqh1d\en%
+\bar%
+% bar 7
+\Notes\Ibl0Kd3\qb0{KMa}\itieu0d\tqb0d%
+\ttie0\Ibl0da3\qb0{ddc}\tqb0a%
+|\ttie1\cu d\itied1a\qup a\sk\sk%
+\ttie1\hu a\sk\sk\sk\en%
+\bar%
+% bar 8
+\Notes\Ibl0Kd3\qb0{KMa}\itieu0d\tqb0d%
+\ttie0\Ibl0da3\qb0{ddc}\tqb0a\en%
+\def\atnextbar{\znotes|\centerpause\en}%
+\endextract
+\end{music}
+\end{document}
