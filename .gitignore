@@ -40,3 +40,4 @@ chapters/*.pdf
 
 *things_to_look_at*
 *.mx1
+chapters/figures/thermalization/*.key*

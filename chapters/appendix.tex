@@ -434,7 +434,7 @@ With $l = 0$ and $\vec{\eta} =0$,  \eqref{act-eqn:dimerX5s} and \eqref{act-eqn:d
 \frac{d \vec{v}}{dt} - \vec{v}\cdot\nabla \vec{u} = \,(\vec{u} - \vec{v}) \cdot \tilde{\tau}_{\rm act}^{-1}
 \label{act-eqn:36}
 \end{equation}
-where $\tilde{\tau}_{\rm act}^{-1} \equiv \frac{\mathbb{I}}{\tau} \left(\frac{||\vec{v}-\vec{u}||}{\beta^{2}} - 1 \right) - ( \alpha_{\rm act} \, \mathbf{S} + \mathbf{A} \,)$. The non-dimensional equations with $L = \sqrt{\tilde{\Gamma} \tau}$ and $T = \tau$, in cylindrical polar coordinates become
+where $\tilde{\tau}_{\rm act}^{-1} \equiv \frac{\mathbb{I}}{\tau} \left(\frac{||\vec{v}-\vec{u}||^2}{\beta^{2}} - 1 \right) - ( \alpha_{\rm act} \, \mathbf{S} + \mathbf{A} \,)$. The non-dimensional equations with $L = \sqrt{\tilde{\Gamma} \tau}$ and $T = \tau$, in cylindrical polar coordinates become
 \begin{align}
 \tilde{\beta}^2 \frac{d^{2} r}{dt^{2}} & = \tilde{\beta}^2 r \left( \frac{d\vartheta}{dt}\right)^{2} \nonumber \\
 & + \frac{dr}{dt} \left\{ 2\frac{d\vartheta}{dt} -  \left( \frac{dr}{dt}\right)^{2} -r^{2} \left( \frac{d\vartheta}{dt}\right)^{2} + \tilde{\beta}^2 - \frac{1}{r^{2}} \right\} \nonumber \\
@@ -666,15 +666,15 @@ Another alternative, suggested by ChatGPT and Claude, has a general version give
 \begin{figure}
 \begin{minipage}{0.45\textwidth}
     \begin{center}
-		\includegraphics[width=\linewidth]{./figures/polydisperse/log_comp.png}
+		\includegraphics[width=\linewidth]{./figures/polydisperse/log_comp.pdf}
 	\end{center}
-\caption[Fluctuations from the logarithmic and the clipped continuity equation]{Comparing fluctuations in the evolution of $g$ in Eq. \eqref{lucky-log-cont} v continuity equation of Eq. \eqref{mass-cont} and clipping. The fluctuations differ by orders of magnitude and are mostly incorrect. }
+\caption[Fluctuations from the logarithmic and the clipped continuity equation]{Comparing fluctuations in the evolution of $g$ in Eq. \eqref{lucky-log-cont} \textcolor[HTML]{3D74AF}{blue} v continuity equation of Eq. \eqref{mass-cont} and with and without clipping (\textcolor[HTML]{e88533}{orange} and \textcolor[HTML]{529e40}{green}, respectively). The fluctuations of the logarithmic evolution differ by orders of magnitude and are mostly incorrect. }
 \label{lucky-log_comp}
 \end{minipage}
 \hfill
-\begin{minipage}{0.45\textwidth}
+\begin{minipage}{0.5\textwidth}
     \begin{center}
-		\includegraphics[width=\linewidth]{./figures/polydisperse/comp-cai-v-my-unclipped.png}
+		\includegraphics[width=\linewidth]{./figures/polydisperse/comp-cai-v-my-unclipped.pdf}
 	\end{center}
     \caption[Number density spectra for the unclipped field and two clipping schemes]{Comparison of the number density spectra of unclipped (\textcolor{Green}{green}), old clipping mechanism (\textcolor{red}{red}) and that of \cite{cai2024}(\textcolor{blue}{blue}).}
     \label{lucky-comp-cai-v-my-unclipped}
