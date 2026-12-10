@@ -29,11 +29,11 @@ The more widely used Lagrangian modelling of the cloud droplets is the `super-dr
 Current modelling of rain in the atmosphere is even cruder. A mixing ratio quantifying water-vapour mass to dry air mass is advected as a tracer, with evaporation from the sea and updraft acting as its sources, and precipitation as its sink \cite{lapeyre2004,brown2023}. Precipitation or rain is triggered when the mixing ratio exceeds a threshold of thermodynamic supersaturation, and the former is relaxed to the threshold value. However, supersaturation is not the only factor that would trigger rain. A supersaturated volume of fluid will only form rain if there are enough large droplets that sediment fast enough to collect other droplets. In other words, in addition to the cloud parcel being supersaturated, precipitation hinges on whether the size distribution of the droplets has a fat enough tail. The latter fact is poorly captured through higher moment equations in current atmospheric models \cite{liu2023}. This is where a first-principles derivation of the hydrodynamic equations of polydisperse droplets comes into play. 
 
 
-Some recent studies have focused on the following: once droplets of large enough sizes are created from the sea of small particles, they follow significantly different trajectories from their smaller counterparts, and turbulent air will make them collide more with smaller particles, making them grow even faster. These accidental large particles, termed `lucky drops'\cite{kostinski2005}, are thought to be enough to initiate rain, even when only one in a million particles turn out lucky \cite{wilkinson2016,chandrakar2024}.
+Some recent studies have focused on the following: once droplets of large enough sizes are created from the sea of tiny droplets, they follow significantly different trajectories from their smaller counterparts, and turbulent air will make them collide more with smaller particles, making them grow even faster. These accidental large particles, termed `lucky drops'\cite{kostinski2005}, are thought to be enough to initiate rain, even when only one in a million particles turn out lucky \cite{wilkinson2016,chandrakar2024}.
 
 
 
-In this work, we study how the growth of lucky droplets depends on their initial size, starting location in turbulence, and the size of the tiny particles around them. Confining ourselves to a fixed total mass of lucky drops, we investigate which of the following grows faster: fewer, luckier drops, {or a larger number of} less lucky drops? We approximate the complicated system in two ways. First, we assume {a continuum of tiny} monodisperse point particles that do not collide with each other. They are almost only advected by turbulent flow. We seed lucky drops of a certain size and make the second assumption: collisions between lucky droplets can be neglected. Although we will try to justify it here, we must confess that these approximations are made to make the dynamics simple. The first approximation allows us to write field equations of the small particles, which are accurate and are devoid of singularities. The field equation also allows us to capture collisions between the lucky droplets and the smaller ones. Instead of checking for crossings between billions of particles, we can write down ordinary differential equations for the growth rate of individual lucky droplets. And, the complexity of calculating particle crossings of lucky droplets forces us to make the second assumption. It is still a decent approximation as the volume fraction of water droplets in clouds is low \cite{grabowski2013}, and lucky droplets are rarer \cite{wilkinson2016}.
+In this work, we study how the growth of lucky droplets depends on their initial size, starting location in turbulence, and the size of the tiny particles around them. Confining ourselves to a fixed total mass of lucky drops, we investigate which of the following grows faster: fewer, luckier drops, {or a larger number of} less lucky drops? We approximate the complicated system in two ways. First, we assume {a continuum of tiny} monodisperse point particles that do not collide with each other. They are almost only advected by turbulent flow. We seed lucky drops of a certain size and make the second assumption: collisions between lucky droplets can be neglected. Although we will try to justify it here, we must confess that these approximations are made to make the dynamics simple. The first approximation allows us to write field equations of the tiny droplets, which are accurate and are devoid of singularities. The field equation also allows us to capture collisions between the lucky droplets and the smaller ones. Instead of checking for crossings between billions of particles, we can write down ordinary differential equations for the growth rate of individual lucky droplets. And, the complexity of calculating particle crossings of lucky droplets forces us to make the second assumption. It is still a decent approximation as the volume fraction of water droplets in clouds is low \cite{grabowski2013}, and lucky droplets are rarer \cite{wilkinson2016}.
 
 In section \ref{ndim-cl}, we present the realistic non-dimensional numbers in a cloud. Then in section \ref{modl-form} we introduce the model and discuss the possible analytical results in section \ref{anltc-res}. We then discuss the numerical methods in section \ref{lck-num-meth}, and move on to numerical experiments in $2$D and $3$D in sections \ref{lck-2d} and \ref{lck-3d} respectively.
 
@@ -90,14 +90,14 @@ The kinematic viscosity of air is $\nu {\sim }10^{-5}\mbox{m}^2\cdot\mbox{sec}^{
 
 %Now, for $ $1\mu\mbox{m}$ and $10 \mu\mbox{m}$ spherical water droplets, $1000$ times heavier than air, will have Stokes numbers of $St = 2\times 10^{-4}$ and $St = 2\times 10^{-2}$, respectively, when defined in terms of Kolmogorov timescale. A warm cloud may have around $10^{9}$ such particles in $1\mbox{m}^3$ volume {\textbf{cite?}}. This fixes the volume fraction $\varphi$ of these particles to be $4 \times 10^{-9}$ to $4 \times 10^{-6}$ respectively.
 \section{Formulation}\label{modl-form}
-We consider a continuum of small particles obeying the slow-manifold approximation \cite{falkovich2002}.  Their velocity $\vec{v}_s$ drifts slightly from background flow streamlines and obeys
+We consider a continuum of tiny droplets obeying the slow-manifold approximation \cite{falkovich2002}.  Their velocity $\vec{v}_s$ drifts slightly from background flow streamlines and obeys
 \begin{align}
 \label{lucky-sm-rhoinf}
 \begin{split}
     \vec{v}_s = \vec{u} - St_s \frac{D\vec{u}}{ Dt},
 \end{split}
 \end{align}
-where $\vec{u}$ is the background fluid velocity, and the subscript `s' denotes the small particles. Eq. \eqref{lucky-sm-rhoinf} is only valid when $St \ll 1$, and ensures the particles can only cluster, but not form caustics. Their continuity equation without any lucky droplets reads
+where $\vec{u}$ is the background fluid velocity, and the subscript `s' denotes the small tiny droplets. Eq. \eqref{lucky-sm-rhoinf} is only valid when $St \ll 1$, and ensures the particles can only cluster, but not form caustics. Their continuity equation without any lucky droplets reads
 \begin{align}
 \label{lucky-n_sm}
 \begin{split}
@@ -107,19 +107,19 @@ where $\vec{u}$ is the background fluid velocity, and the subscript `s' denotes 
 where $n_s$ is the number density of tiny particles. This continuity equation changes when we introduce lucky droplets, which we discuss below.
 
 
-Now consider a big particle of velocity $\vec{v}_b$ travelling in this continuum of small particles. It collides and coalesces with all the small particles along its trajectory. Although not all collisions may lead to coalescence, we assume a unit collision–coalescence probability, $P_{cc} = 1$, that relates the number of collisions to the number of coalescences. The rate of coalescence of a big particle with diameter $d_b$ obeys
+Now consider a big lucky droplet of velocity $\vec{v}_b$ travelling in this continuum of tiny droplets. It collides and coalesces with all the tiny droplets along its trajectory. Although not all collisions may lead to coalescence, we assume a unit collision–coalescence probability, $P_{cc} = 1$, that relates the number of collisions to the number of coalescences. The rate of coalescence of a lucky droplet with diameter $d_b$ obeys
 \begin{align}
 % \label{}
 \begin{split}
     \dot{N}_c = P_{cc}\times \dot{N}_\text{col} = 1 \times \varsigma ~ n_s(\vec{x}_b) ~ |\vec{v}_b - \vec{v}_s(\vec{x}_b)| \ ,
 \end{split}
 \end{align}
-where $\vec{v}_b$ is the velocity of the big particle and $\dot{N}_\text{col}$ is the rate of collision with small particles. $\varsigma$ is the geometric collision cross-section of the big particles with the small particles of diameter $d_s$. It is $= \pi(d_b + d_s)^2/4$ in $3$D, and $(d_b + d_s)$ in $2$D.
+where $\vec{v}_b$ is the velocity of the lucky droplet and $\dot{N}_\text{col}$ is the rate of collision with tiny droplets. $\varsigma$ is the geometric collision cross-section of the lucky droplets with the tiny droplets of diameter $d_s$. It is $= \pi(d_b + d_s)^2/4$ in $3$D, and $(d_b + d_s)$ in $2$D.
 
 
-Each coalescence obeys conservation of mass and total momentum. This leads to a growth rate in mass and deceleration in velocity of the big particle.
+Each coalescence obeys conservation of mass and total momentum. This leads to a growth rate in mass and deceleration in velocity of the lucky droplet.
 
-Coalescence will add a sink term to the continuity equation of the small particles, proportional to the mass growth rate of the big particles. 
+Coalescence will add a sink term to the continuity equation of the tiny droplets, proportional to the mass growth rate of the lucky droplets. 
 \begin{align}
 \label{mass-cont}
 \begin{split}
@@ -127,9 +127,9 @@ Coalescence will add a sink term to the continuity equation of the small particl
     \dot{m}_b^i &= \rho \left(\frac{3\sqrt{\pi}m_b^i}{4\rho}\right)^{\frac23}\left( 1 + \sqrt[3]{\frac{m_s}{m_b^i}}\right)^2 c_s |\vec{v}_b^i - \vec{v}_s| ,
 \end{split}
 \end{align}
-where $c_s$ is the volume fraction of the small particles related to the number density by $c_s = \pi d_s^3/6 n_s$, and $m_b^i$ is the mass of the $i$th big particle.
+where $c_s$ is the volume fraction of the tiny droplets related to the number density by $c_s = \pi d_s^3/6 n_s$, and $m_b^i$ is the mass of the $i$th lucky droplet.
 
-In the absence of a background flow and gravity, the momentum of a big particle after collisions with small particles will equal the sum of its momentum before collision and the momentum of the small particles it collided with. This adds a deceleration term which, in the presence of drag and gravity, reads
+In the absence of a background flow and gravity, the momentum of a lucky droplet after collisions with tiny droplets will equal the sum of its momentum before collision and the momentum of the tiny droplets it collided with. This adds a deceleration term which, in the presence of drag and gravity, reads
 \begin{align}
 \label{mon-cont}
 \begin{split}
@@ -149,14 +149,14 @@ Note that we have not included any gravity in the $2D$ system as the particles a
 
 \section{Analytical Results}\label{anltc-res}
 \subsection{Gravitational Settling}\label{grav-sett-anltc}
-The simplest case is in the absence of background flow. We make another approximation and assume that both the big and small particles are falling with terminal velocity $\vec{v}_{b/s}^{\text{term}} = - \vec{e}_{z} g \tau_{b/s}$.  Growth happens due to the relative settling velocity of the small and big particles \cite{pruppacher1980}. A single big particle settles perpetually, and thus always finds a uniform number density of small particles around it. Thus, Eqs. \eqref{mass-cont} and \eqref{mon-cont} simplify to 
+The simplest case is in the absence of background flow. We make another approximation and assume that both the big and tiny droplets are falling with terminal velocity $\vec{v}_{b/s}^{\text{term}} = - \vec{e}_{z} g \tau_{b/s}$.  Growth happens due to the relative settling velocity of the tiny and lucky droplets \cite{pruppacher1980}. A single lucky droplet settles perpetually, and thus always finds a uniform number density of tiny droplets around it. Thus, Eqs. \eqref{mass-cont} and \eqref{mon-cont} simplify to 
 \begin{align}
 % \label{}
 \begin{split}
     \dot{m}_b &= \rho \left(\frac{3\sqrt{\pi}m_b}{4\rho}\right)^{\frac23}\left( 1 + \sqrt{\frac{\tau_s}{\tau_b}} \right)^2 c_s g(\tau_b - \tau_s).
 \end{split}
 \end{align}
-This is only possible when the deceleration term in Eq. \eqref{mon-cont} is negligible. That is not always true. Assuming $\tau_b \gg \tau_s$, the deceleration term scales as $\tau_b^{\frac32} = m_b$. Thus, the deceleration can only be ignored for small big particles. We will later consider the effects of the deceleration term, but when it is ignored, we get the following solution for the above equation 
+This is only possible when the deceleration term in Eq. \eqref{mon-cont} is negligible. That is not always true. Assuming $\tau_b \gg \tau_s$, the deceleration term scales as $\tau_b^{\frac32} = m_b$. Thus, the deceleration can only be ignored for small lucky droplets. We will later consider the effects of the deceleration term, but when it is ignored, we get the following solution for the above equation 
 \begin{align}
 \label{grav-settl-sol}
 \begin{split}
@@ -164,7 +164,7 @@ This is only possible when the deceleration term in Eq. \eqref{mon-cont} is negl
 \end{split}
 \end{align}
 
-Equation \eqref{grav-settl-sol} says that the big particles continuously grow. In contrast, if we keep the deceleration terms, the growth rate deviates at large sizes. These are the growth rates we compare with $3$D turbulence, to check whether turbulence produces any significant growth compared to gravity. In the next two subsections, we will consider growth in the absence of gravity. 
+Equation \eqref{grav-settl-sol} says that the lucky droplets continuously grow. In contrast, if we keep the deceleration terms, the growth rate deviates at large sizes. These are the growth rates we compare with $3$D turbulence, to check whether turbulence produces any significant growth compared to gravity. In the next two subsections, we will consider growth in the absence of gravity. 
 
 
 \subsection{Initial growth and depletion}\label{early-sc}
@@ -203,7 +203,7 @@ where $\lambda_{sb}$ is the depletion rate that depends on the lucky droplets' n
 
 
 \section{Numerical Details}\label{lck-num-meth}
-We will evolve the number density field in Eq. \eqref{mass-cont} pseudo-spectrally with phase-shifted $2\sqrt{2}/3$ dealiasing \cite{patterson1971} and periodic boundary conditions. The Dirac-delta function is approximated with the cosine kernel at the locations of the big particles \cite{peskin2002} 
+We will evolve the number density field in Eq. \eqref{mass-cont} pseudo-spectrally with phase-shifted $2\sqrt{2}/3$ dealiasing \cite{patterson1971} and periodic boundary conditions. The Dirac-delta function is approximated with the cosine kernel at the locations of the lucky droplets \cite{peskin2002} 
 \begin{align}
 \label{delta}
 \begin{split}
@@ -222,7 +222,7 @@ where $\Delta x = 2\pi/N_g$ is the resolution of the grid, and $\delta(\vec{x} -
 \end{align}
 in $3$D. For $2$D, we adopt the evolution of chapter \ref{fn-cstcs} with vorticity obeying Eq. \eqref{int-2DNS}. 
 
-The particles are evolved Lagrangianly, and the background velocity $\vec{u}$, small particle number density $n$, and small particle velocity $\vec{v}_s$ are interpolated at the location of the particle using a cosine kernel method \cite{pandey2019}.
+The particles are evolved Lagrangianly, and the background velocity $\vec{u}$, tiny droplet number density $n_s$, and tiny droplet velocity $\vec{v}_s$ are interpolated at the location of the particle using a cosine kernel method \cite{pandey2019}.
 \begin{align}
 % \label{}
 \begin{split}
@@ -236,12 +236,12 @@ The spectral evolution of number density does not ensure its positivity due to t
 
 
 \section{2D Results}\label{lck-2d}
-We are setting the {initial} volume fraction of the small particles to $10^{-6}$, with $St_s = \tau_s/\tau_\eta = 0.002$, where $\tau_\eta$ is the Kolmogorov timescale. Once the continuum of the small particles has reached a steady state, we launch lucky drops with three initial Stokes numbers $St_b(0) = 0.01,0.02$ and $0.1$. The number of lucky drops for different initial Stokes numbers are $10000,  3535$, and $316$, respectively. The numbers are such that the total initial mass for all the cases differs by a maximum of $0.1\%$. The initial volume ratio between the tiny and lucky drops is $5.8 \times 10^{-5}$, which is minuscule. Their initial velocity was set to match the background flow $\vec{u}$.
+We are setting the {initial} volume fraction of the tiny droplets to $10^{-6}$, with $St_s = \tau_s/\tau_\eta = 0.002$, where $\tau_\eta$ is the Kolmogorov timescale. Once the continuum of the tiny droplets has reached a steady state, we launch lucky drops with three initial Stokes numbers $St_b(0) = 0.01,0.02$ and $0.1$. The number of lucky drops for different initial Stokes numbers are $10000,  3535$, and $316$, respectively. The numbers are such that the total initial mass for all the cases differs by a maximum of $0.1\%$. The initial volume ratio between the tiny and lucky drops is $5.8 \times 10^{-5}$, which is minuscule. Their initial velocity was set to match the background flow $\vec{u}$.
 
 \begin{figure}
 \centering
 \includegraphics[width = \linewidth]{./chapters/figures/polydisperse/small-big-2D.pdf}
-\caption[ Depletion of small droplets and relative growth of lucky droplets of different initial sizes in 2D turbulence]{(left) Depletion of small droplets for different initial lucky droplets and initial conditions. (right) Relative growth of big particles for different initial conditions. The initially smaller lucky droplets grow most. At the late stage the smaller droplets retain a small fraction of their initial water content. The big particles contain most of the water. Therefore, their volume fraction saturates at similar values.}
+\caption[ Depletion of small droplets and relative growth of lucky droplets of different initial sizes in 2D turbulence]{(left) Depletion of small droplets for different initial lucky droplets and initial conditions. (right) Relative growth of lucky droplets for different initial conditions. The initially smaller lucky droplets grow most. At the late stage, the smaller droplets retain a small fraction of their initial water content. The lucky drops contain most of the water (except for $St_b(0) = 0.1$ case). Therefore, their volume fraction saturates at similar values. The inset shows the same curves in linear plot.}
 \label{small-big-2D}
 \end{figure}
 
