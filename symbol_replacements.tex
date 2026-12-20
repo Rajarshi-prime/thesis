@@ -54,7 +54,7 @@ $U$ & $U$ & Horizontal velocity scale & \kp \\
 $p$ & $\mathcal{P}$ & Pressure & \chg \\
 $D$ & $V$ & Domain of integration & \chg \\
 $D$, $\hat{D}(k_h,t)$ & same & Net flow dissipation. The letter is free once the domain becomes $V$. The $\epsilon$ of the other chapters is dissipation per unit mass, a different quantity & \kp \\
-$T$, $T_i$ & same & Nonlinear energy transfer & \kp \\
+$T$, $T_i$, $\hat{T}(s,t)$ & $T$, $T_i$, $\hat{T}(s,t)$, $\hat{T}_i(s,t)$ & Nonlinear energy transfer & \chg \\
 $\varphi$ & $\varphi$ & Cumulative flux fraction & \kp \\
 $\xi$ & $\varXi$ & Placeholder field whose flux fraction is computed & \chg \\
 $\nu$ & $\nu_{\rm hyp}$ & Hyperviscosity multiplying $\Delta^8$ & \chg \\
@@ -63,9 +63,13 @@ Subscript $w$ & Subscript $a$ & Ageostrophic fields in the appendix orthogonalit
 $\theta$, $\theta_{k_h}$ & same & Latitude, azimuthal angle in wavenumber space & \kp \\
 $E$, $\hat{E}(k_h,t)$ & same & Domain-integrated energy and horizontal spectrum & \kp \\
 $\Pi$, $\Pi_\ell$ & same & Spectral flux, physical-space flux at scale $\ell$ & \kp \\
+$\vec{\tau}$ in the shear term of $\Pi_\ell$ & $\vec{\tau}_h$ & Horizontal part of the stress vector $\vec{\tau}$ & \chg \\
+$\tilde b_i$ & $\tilde b$ & Large-scale buoyancy, a scalar with no index & \chg \\
+$.$ & $\cdot$ & Dot product & \chg \\
 $\vec{F}_{\vec{v}}$, $\hat{\vec{F}}_u$, $F_w$, $F_b$, $\hat{F}$ & $\vec{F}_{\vec{v}_{\rm 2D}}$, $\hat{\vec{F}}_{\vec{v}_{\rm 2D}}$, $F_w$, $F_b$, $\hat{F}$ & Forcing terms and power input spectrum & \chg \\
 $\hat{\vec{R}}_{v}$, $\hat{R}_w$, $\hat{R}_b$ & $\hat{\vec{R}}_{\vec{v}_{\rm 2D}}$, $\hat{R}_w$, $\hat{R}_b$ & Fourier transforms of the nonlinear terms & \chg \\
 $\vec{f_{v_g}}$, $\vec{F_{v_g}}$ & $\vec{f}_{v_g}$, $\vec{F}_{v_g}$ & Geostrophic forcing, with the bold on the letter alone & \chg \\
+$\vec{f}_{v_g}$, $f_{w_g}$, $f_{b_g}$ naming the forcing in the text & $\vec{F}_{v_g}$, $F_{w_g}$, $F_{b_g}$ & Geostrophic forcing, matching its equation & \chg \\
 The hat accent & same & A Fourier amplitude here, as in $\hat{u}$, $\hat{E}(k_h)$. The chapter's own \verb|\widehat| redefinition stays & \kp \\
 The overbar & same & A time average. The other chapters keep angle brackets & \kp \\
 \bottomrule

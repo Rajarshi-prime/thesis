@@ -108,22 +108,21 @@
 % used as the visual reference for this thesis.
 \definecolor{thesisaccent}{HTML}{8C3A2E}
 \usepackage{titlesec}
-% Chapter heads are set in TeX Gyre Adventor (family qag), a geometric sans
-% whose round letters are much wider than the default one, at sizes a few
-% steps above \Huge. Everything else keeps the ordinary sans.
+% The grey "Chapter N" line is set in TeX Gyre Adventor (family qag), a wide
+% geometric sans, at 36pt. Titles and section heads use the text font.
 \titleformat{\chapter}[display]
   {\normalfont\fontfamily{qag}\fontsize{36}{48}\selectfont\color{gray}}
   {\chaptertitlename\ \thechapter}
   {10pt}
-  {\raggedleft\normalfont\sffamily\bfseries\Huge\color{black}}
+  {\raggedleft\normalfont\bfseries\Huge\color{black}}
 \titleformat{\section}
-  {\normalfont\sffamily\bfseries\fontsize{18}{20}\selectfont}
+  {\normalfont\bfseries\fontsize{18}{20}\selectfont}
   {\thesection}{1em}{}
 \titleformat{\subsection}
-  {\normalfont\sffamily\bfseries\fontsize{14}{16}\selectfont}
+  {\normalfont\bfseries\fontsize{14}{16}\selectfont}
   {\thesubsection}{0.75em}{}
 \titleformat{\subsubsection}
-  {\normalfont\sffamily\bfseries\itshape}
+  {\normalfont\bfseries\itshape}
   {\thesubsubsection}{0.5em}{}
 
 % --- Chapter summary box ---

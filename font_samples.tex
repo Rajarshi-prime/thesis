@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\DeclareMathOperator{\Tr}{Tr}
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+
+% Old Standard makes itself the main font, so keep its name and restore Computer Modern.
+\usepackage[type1]{OldStandard}
+\let\oldstandard\rmdefault
+\renewcommand*{\rmdefault}{cmr}
+\renewcommand*{\encodingdefault}{OT1}
+
+% Math versions so the equations follow each text font.
+\DeclareFontEncoding{FML}{}{}
+\DeclareFontSubstitution{FML}{fncmi}{m}{it}
+\DeclareMathVersion{schola}
+\SetSymbolFont{letters}{schola}{FML}{fncmi}{m}{it}
+\SetSymbolFont{operators}{schola}{T1}{qcs}{m}{n}
+\DeclareMathVersion{pnc}
+\SetSymbolFont{letters}{pnc}{FML}{fncmi}{m}{it}
+\SetSymbolFont{operators}{pnc}{OT1}{pnc}{m}{n}
+\DeclareMathVersion{times}
+\SetSymbolFont{letters}{times}{OML}{ztmcm}{m}{it}
+\SetSymbolFont{operators}{times}{OT1}{ptm}{m}{n}
+
+\newcommand{\sample}{%
+Pollens that spread forests, pollutants that smother cities, water droplets that rain, and oceanic plankton that control the global carbon cycle are all particles suspended in, and heavily dominated by, a turbulent background flow. Such particles are often denser than the background fluid and are of finite size. They thus have non-zero inertia and respond to turbulence by centrifuging out of vortical regions, accumulating in high-strain regions. This phenomenon is called preferential clustering.
+
+Setting $\mathbb{A}$ to a constant in Eq.~(4) has the effect of `freezing' the particles in place in a steady flow, while allowing for local clustering, denoted by $\mathbb{Z}$, to evolve. If a real $\mathbb{Z}=\mathbb{Z}_0$ satisfies Eq.~(5) the system may attain this fixed point. If no such $\mathbb{Z}_0$ exists, and $St \to 0$, caustics inevitably result. Caustics occur whenever $Q - 4R < -1/16$ where $Q = -\Tr(\mathbb{A}^2)/2$ and $R = -\det(\mathbb{A})$. In two dimensions (2D), $R=0$, and this reduces to $Q < -1/16$. Note that $Q$ is the Okubo-Weiss parameter that indicates how vortical ($Q>0$) or strain ($Q<0$) dominated a given point in the flow is.
+\begin{equation}
+  \frac{d\vec{x}_p}{dt} = \vec{v} \quad;\quad \frac{d\vec{v}}{dt} = \frac{\alpha}{St} \left( \vec{u} - \vec{v}\right) +3\left( 1 - \alpha \right) \frac{D\, \vec{u}}{Dt},
+\end{equation}
+}
+
+\begin{document}
+
+\section*{Computer Modern (current)}
+\sample
+
+\clearpage
+\begingroup
+\fontencoding{T1}\fontfamily{qcs}\selectfont\mathversion{schola}
+\section*{Century Schoolbook (TeX Gyre Schola)}
+\sample
+\endgroup
+
+\clearpage
+\begingroup
+\fontfamily{pnc}\selectfont\mathversion{pnc}
+\section*{New Century Schoolbook (URW, now used in the thesis)}
+\sample
+\endgroup
+
+% \clearpage
+% \begingroup
+% \fontfamily{ptm}\selectfont\mathversion{times}
+% \section*{Times}
+% \sample
+% \endgroup
+
+\clearpage
+\begingroup
+\fontencoding{T1}\fontfamily{\oldstandard}\selectfont
+\section*{Old Standard (math stays Computer Modern)}
+\sample
+\endgroup
+
+\end{document}

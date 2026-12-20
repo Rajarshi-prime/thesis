@@ -53,7 +53,7 @@ The linear geostrophic-ageostrophic decomposition we employed is similar to that
 	\end{bmatrix} \ ,
 \end{split}
 \end{align}
-where $\mb{I}_4$ is the $4$ dimensional identity matrix. The equivalent relations in the spectral space for \eqref{edwv-buprj} are
+where $\mb{I}_4$ is the $4 \times 4$ identity matrix. The equivalent relations in the spectral space for \eqref{edwv-buprj} are
 \begin{align}
 \label{edwv-sbuprj}
 \begin{split}
@@ -137,7 +137,7 @@ The orthogonality of geostrophic-ageostrophic components shown in appendix \ref{
     \label{edwv-sff}
     \hat{\psi}_f(\omega) \hat{\phi}_s(\omega) = \hat{\psi}_s(\omega) \hat{\phi}_f(\omega) = 0
 \end{equation} 
-Since we use  a sharp frequency filter, the fast field has no slow frequency components while the slow field has no high frequency components. This lack of overlap leads to perfect orthogonality in the frequency domain, although it does not translate to the time domain, i.e. $\psi_s(t)\phi_f(t)\neq 0 \neq \psi_f(t)\phi_s(t)$. Nevertheless, from Parseval's theorem, we have 
+Since we use  a sharp frequency filter, the fast field has no slow frequency components while the slow field has no high frequency components. This lack of overlap leads to perfect orthogonality in the frequency domain, although it does not translate to the time domain, i.e., $\psi_s(t)\phi_f(t)\neq 0 \neq \psi_f(t)\phi_s(t)$. Nevertheless, from Parseval's theorem, we have 
 \begin{align}
  % \label{}
  \begin{split}
@@ -153,7 +153,7 @@ Therefore, we have
  \end{split}
 \end{align}
 
-The above expressions apply to functions in the frequency domain. When functions are sampled over $N_t$ points between time instances $t_i$ and $t_f$, we are forced to use a discrete Fourier transform. In that case, the analogous equations to \eqref{edwv-sforth} will be
+The above expressions apply to functions in the frequency domain. When functions are sampled over $N_t$ points between time instants $t_i$ and $t_f$, we are forced to use a discrete Fourier transform. In that case, the analogous equations to \eqref{edwv-sforth} will be
 \begin{align}
  \label{edwv-sfft}
  \begin{split}
@@ -161,7 +161,7 @@ The above expressions apply to functions in the frequency domain. When functions
  \delta t\sum\limits_{t_i}^{t_f} \phi_f(t_s)\psi_s(t_s) = \frac{\delta \omega}{2\pi}\sum\limits_{-\omega_{\op{max}}}^{\omega_{\op{max}}} \op{Re}\left[\hat{\psi}_s^*(\omega) \hat{\phi}_f(\omega) \right] &= 0 \ ,
 \end{split}
 \end{align}
-where $\omega_{\op{max}} = \pi N_t/(t_f - t_i)$ is the maximum frequency resolved by a discrete Fourier transform, and $\delta t = (t_f - t_i)/N_t$ and $\delta \omega = 2\pi/(t_f - t_i)$ are the sampling intervals of time and frequency respectively. This tells us that the fast and the slow components of the flow can be orthogonal, but only in a time-integrated or time-averaged sense. We used the above features to get the spectral energy distribution and spectral flux for slow and fast components. 
+where $\omega_{\op{max}} = \pi N_t/(t_f - t_i)$ is the maximum frequency resolved by a discrete Fourier transform, and $\delta t = (t_f - t_i)/N_t$ and $\delta \omega = 2\pi/(t_f - t_i)$ are the sampling intervals of time and frequency, respectively. This tells us that the fast and the slow components of the flow can be orthogonal, but only in a time-integrated or time-averaged sense. We used the above features to get the spectral energy distribution and spectral flux for slow and fast components. 
 
  
 \section{Forcing of the geostrophic and the tidal flow}\label{edwv-fdets}
@@ -174,7 +174,7 @@ Specifying a geostrophic pressure $f_{p_g}$, the geostrophic velocity field is g
 	\vec{f}_{v_g} = \bsh z \times \grad{f_{p_g}}\qquad; \qquad f_{w_g} = 0 \qquad,\mbox{ and}\qquad f_{b_g} = \frac{\partial f_{p_g}}{\partial z} \ .
 \end{split}
 \end{align}
-Thus, to force the geostrophic flow, we initialise a pressure field $f_{p_g}$ in the spectral space with $k = \sqrt{k_h^2 + k_z^2}< 6$, and define the geostrophic forcing $\vec{f}_{v_g}, \ f_{w_g}, \  f_{b_g}$ as 
+Thus, to force the geostrophic flow, we initialise a pressure field $f_{p_g}$ in the spectral space with $k = \sqrt{k_h^2 + k_z^2}< 6$, and define the geostrophic forcing $\vec{F}_{v_g}, \ F_{w_g}, \  F_{b_g}$ as 
 \begin{align}
 % \label{}
 \begin{split}
@@ -240,7 +240,7 @@ With the above scalings, the Boussinesq equations in \eqref{edwv-bsnq}, in the a
  \Dp{u_i}{x_i}{} &= 0 \ ,
  \end{split}
 \end{align}
-where $\vec{u} = (u,v,w)$ is the full three dimensional velocity. Above, we used Einstein's summation convention where quantities with repeated indices are summed over their components, $x,y$, and $z$, and $\delta_{ij}$ is the Kronecker delta function. Next, we define the large-scale component of the flow using a filter on an arbitrary flow variable $\phi$ as $\t{\phi} = \phi - \phi'$, where $\phi'$ is the remaining small-scale flow variable. The filters are defined such that they commute with spatial and time derivatives
+where $\vec{u} = (u,v,w)$ is the full three-dimensional velocity. Above, we used the Einstein summation convention where quantities with repeated indices are summed over their components, $x,y$, and $z$, and $\delta_{ij}$ is the Kronecker delta function. Next, we define the large-scale component of the flow using a filter on an arbitrary flow variable $\phi$ as $\t{\phi} = \phi - \phi'$, where $\phi'$ is the remaining small-scale flow variable. The filters are defined such that they commute with spatial and time derivatives
 \begin{align}
  % \label{}
  \begin{split}
@@ -263,7 +263,7 @@ where $u_i$ forms a component of the three-dimensional velocity in the scaled co
  \t{e} = \frac{1}{2}\left(\t{u}_i \t{u}_i + \t{b}~\t{b} \right) \ , 
  \end{split}
 \end{align}
-and we can get an evolution equation of $\t{e}$ by summing the dot product of the velocity equation in \eqref{edwv-feq} with $\tilde u_i$ and the buoyancy equation in \eqref{edwv-feq} with $\tilde b_i$. The energy equation so obtained is 
+and we can get an evolution equation for $\t{e}$ by summing the dot product of the velocity equation in \eqref{edwv-feq} with $\tilde u_i$ and the buoyancy equation in \eqref{edwv-feq} with $\tilde b$. The energy equation so obtained is 
 \begin{align}
  % \label{}
  \begin{split}
